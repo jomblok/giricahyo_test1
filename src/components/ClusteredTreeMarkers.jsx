@@ -16,6 +16,7 @@ import { CircleMarker, Marker, Popup, Tooltip, useMap } from "react-leaflet";
 import L from "leaflet";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../lib/LanguageContext";
+import { formatNumber } from "../lib/format";
 
 const CELL = 56; // lebar sel grid dalam piksel layar
 
@@ -140,7 +141,7 @@ export default function ClusteredTreeMarkers({ trees, healthColor, ringColor }) 
                   <p><span className="font-mono-id font-semibold">{tree.id}</span> · {tree.species}</p>
                   <p className="opacity-70">{tree.farmer_name ?? tree.farmerName}</p>
                   <p className="font-semibold" style={{ color: healthColor[status] }}>
-                    {(tree.co2_eq_kg ?? tree.co2EqKg ?? 0).toFixed(1)} kg CO₂e
+                    {formatNumber(tree.co2_eq_kg ?? tree.co2EqKg ?? 0, 1)} kg CO₂e
                   </p>
                   <p className="mt-0.5 opacity-60">{t("map_click_for_detail")}</p>
                 </div>
@@ -157,7 +158,20 @@ export default function ClusteredTreeMarkers({ trees, healthColor, ringColor }) 
                     : statuses.includes("sedang") ? "sedang"
                     : "baik";
 
-        const kecil = cluster.items.length <= BATAS_DAFTAR;
+        // Gelembung besar biasanya memperbesar peta — KECUALI peta memang
+        // tidak bisa diperbesar lagi. Di zoom maksimum (18, batas ubin
+        // OpenStreetMap) satu sel grid masih ±30 m, jadi pohon yang
+        // berdekatan tetap tergabung, dan fitBounds ke zoom yang sama tidak
+        // berbuat apa-apa: kliknya terasa mati. Saat itu daftarlah yang
+        // ditampilkan, berapa pun isinya.
+        const bounds = L.latLngBounds(
+          cluster.items.map((tr) => [Number(tr.latitude), Number(tr.longitude)])
+        );
+        const zoomTujuan = Math.min(
+          map.getBoundsZoom(bounds, false, L.point(96, 96)),
+          map.getMaxZoom()
+        );
+        const tampilDaftar = cluster.items.length <= BATAS_DAFTAR || zoomTujuan <= zoom;
         const r = ringkasKelompok(cluster.items);
 
         return (
@@ -165,14 +179,8 @@ export default function ClusteredTreeMarkers({ trees, healthColor, ringColor }) 
             key={cluster.key}
             position={cluster.center}
             icon={clusterIcon(cluster.items.length, healthColor[worst])}
-            eventHandlers={kecil ? undefined : {
-              // Gelembung besar: klik → zoom ke isinya.
-              click: () => {
-                const bounds = L.latLngBounds(
-                  cluster.items.map((tr) => [Number(tr.latitude), Number(tr.longitude)])
-                );
-                map.fitBounds(bounds, { padding: [48, 48], maxZoom: 18 });
-              },
+            eventHandlers={tampilDaftar ? undefined : {
+              click: () => map.fitBounds(bounds, { padding: [48, 48], maxZoom: zoomTujuan }),
             }}
           >
             {/* Tooltip saat disorot. Sebelumnya tidak ada sama sekali: gelembung
@@ -192,16 +200,17 @@ export default function ClusteredTreeMarkers({ trees, healthColor, ringColor }) 
                   {r.sisaJenis > 0 ? ` +${r.sisaJenis}` : ""}
                 </p>
                 <p className="mt-0.5 opacity-60">
-                  {t(kecil ? "map_click_for_list" : "map_click_to_zoom")}
+                  {t(tampilDaftar ? "map_click_for_list" : "map_click_to_zoom")}
                 </p>
               </div>
             </Tooltip>
 
-            {/* Gelembung kecil: klik → daftar pohon, masing-masing langsung ke
-                halaman detailnya. Leaflet membuka Popup ini sendiri saat klik. */}
-            {kecil && (
+            {/* Klik → daftar pohon, masing-masing langsung ke halaman
+                detailnya. Leaflet membuka Popup ini sendiri saat klik. Daftar
+                bisa digulir: di zoom maksimum isinya bisa puluhan pohon. */}
+            {tampilDaftar && (
               <Popup>
-                <ul className="min-w-[180px] space-y-0.5">
+                <ul className="min-w-[180px] max-h-64 overflow-y-auto space-y-0.5">
                   {cluster.items.map((tr) => {
                     const st = tr.health_status ?? tr.healthStatus;
                     return (
