@@ -27,7 +27,7 @@ export function FormStep({ n, label, wajib = false, className = "", children }) 
       <div className="mb-1.5 flex items-center gap-2">
         <span
           aria-hidden="true"
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-bold tabular-nums text-brand-ink"
+          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[11px] font-bold tabular-nums text-brand-ink"
         >
           {n}
         </span>

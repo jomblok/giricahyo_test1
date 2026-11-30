@@ -7,6 +7,7 @@ import AppShell from "../components/AppShell";
 import CertificateModal from "../components/CertificateModal";
 import CertificateExpiryCard from "../components/CertificateExpiryCard";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
 import { useApi, ApiState } from "../lib/useApi.jsx";
 import { buyerApi } from "../lib/api";
@@ -40,7 +41,14 @@ export default function SupportedTreesPage() {
             <EmptyState
               icon={TreeDeciduous}
               title={t("no_adopted_trees")}
-              description={t("contact_coop_for_adoption")}
+              description={t("supported_trees_empty_desc")}
+              // Katalog adopsi ada di Ringkasan; tanpa tautan ini halaman
+              // kosong ini jalan buntu (temuan F17 laporan uji UI/UX).
+              action={
+                <Link to="/" className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-surface hover:opacity-90 transition-opacity">
+                  <Leaf size={15} />{t("choose_tree_to_support")}
+                </Link>
+              }
             />
           ) : (
             <div className="overflow-x-auto -mx-1">

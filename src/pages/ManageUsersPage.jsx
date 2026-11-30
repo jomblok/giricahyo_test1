@@ -247,13 +247,13 @@ export default function ManageUsersPage() {
                                 Dengan baris penuh, lencananya turun ke bawah dan
                                 nama mendapat seluruh lebar kolom. */}
                             <p className="w-full sm:w-auto text-sm font-semibold text-ink truncate">{acc.name}</p>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${cfg.badge}`}>{cfg.label}</span>
+                            <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full ${cfg.badge}`}>{cfg.label}</span>
                           </div>
                           <p className="text-[11px] text-ink-faint truncate">{acc.email}</p>
                           {acc.linked_id && <p className="text-[11px] text-brand font-mono-id mt-0.5">{acc.linked_id}</p>}
                         </div>
                         {acc.deactivated && (
-                          <span className="shrink-0 rounded-full bg-surface-hover px-2 py-0.5 text-[10px] font-semibold text-ink-faint">
+                          <span className="shrink-0 rounded-full bg-surface-hover px-2 py-0.5 text-[11px] font-semibold text-ink-faint">
                             {t("deactivated")}
                           </span>
                         )}
@@ -279,12 +279,12 @@ export default function ManageUsersPage() {
               <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                 {(farmers??[]).map(f=>(
                   <div key={f.id} className="flex items-center gap-2.5 py-1.5">
-                    <span className="font-mono-id text-[10px] text-ink-faint w-10 shrink-0">{f.id}</span>
+                    <span className="font-mono-id text-[11px] text-ink-faint w-10 shrink-0">{f.id}</span>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-ink truncate">{f.name}</p>
-                      <p className="text-[10px] text-ink-faint truncate">{f.group_coop}</p>
+                      <p className="text-[11px] text-ink-faint truncate">{f.group_coop}</p>
                     </div>
-                    <span className={`ml-auto text-[9px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${f.status==="active"?"bg-good-soft text-good":"bg-surface-hover text-ink-faint"}`}>{f.status==="active"?"aktif":"nonaktif"}</span>
+                    <span className={`ml-auto text-[11px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${f.status==="active"?"bg-good-soft text-good":"bg-surface-hover text-ink-faint"}`}>{f.status==="active"?"aktif":"nonaktif"}</span>
                   </div>
                 ))}
               </div>
@@ -298,10 +298,10 @@ export default function ManageUsersPage() {
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                 {(buyers??[]).map(b=>(
                   <div key={b.id} className="flex items-center gap-2.5 py-1.5">
-                    <span className="font-mono-id text-[10px] text-ink-faint w-10 shrink-0">{b.id}</span>
+                    <span className="font-mono-id text-[11px] text-ink-faint w-10 shrink-0">{b.id}</span>
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-ink truncate">{b.name}</p>
-                      {b.email && <p className="text-[10px] text-ink-faint truncate">{b.email}</p>}
+                      {b.email && <p className="text-[11px] text-ink-faint truncate">{b.email}</p>}
                     </div>
                   </div>
                 ))}

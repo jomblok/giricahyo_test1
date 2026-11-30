@@ -19,7 +19,15 @@ import { ROLE_LABEL, ROLE_TONE } from "../lib/navConfig";
 import { Badge, IconButton, ThemeSwitch } from "./ui";
 import ProfileMenu from "./ProfileMenu";
 
-export default function Topbar({ title, onOpenMobileNav, showPeriod = true }) {
+// Petunjuk pintasan sesuai perangkat: tombol ⌘ hanya ada di Mac. Di Windows
+// dan Android tertulis "⌘K", pintasan yang tidak bisa ditekan (temuan F30).
+// Pintasannya sendiri menerima keduanya — lihat pendengar keydown di bawah.
+const TOMBOL_PINTAS =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ? "⌘K"
+    : "Ctrl K";
+
+export default function Topbar({ title, titleShort, onOpenMobileNav, showPeriod = true }) {
   const { user, logout } = useAuth();
   const { lang, toggleLanguage, t } = useLanguage();
   const { enter: enterPresentation } = usePresentation();
@@ -52,7 +60,7 @@ export default function Topbar({ title, onOpenMobileNav, showPeriod = true }) {
               2xl (1536) label Katalog, nama pengguna
             Setiap kali menambah sesuatu, ukur ulang sisa ruangnya di 1024,
             1280, dan 1440 — bukan cuma di layar sendiri. */}
-        <div className="h-16 flex items-center gap-2 px-4 md:px-6">
+        <div className="h-16 flex items-center gap-1 sm:gap-2 px-3 sm:px-4 md:px-6">
           <IconButton icon={Menu} label={t("open_menu")} onClick={onOpenMobileNav} className="lg:hidden" />
 
           {/* Judul halaman: satu-satunya momen editorial di kerangka aplikasi,
@@ -62,12 +70,23 @@ export default function Topbar({ title, onOpenMobileNav, showPeriod = true }) {
               SENGAJA tidak diterapkan ke angka, tabel, atau label: di alat
               kerja berbasis data, serif yang berkarakter justru memperlambat
               pembacaan. Kemewahan di sini datang dari menahan diri. */}
-          {/* Judul MEMBUNGKUS dua baris di layar sempit, bukan dipotong.
-              Di ponsel bilah atas hanya menyisakan ~116px untuk judul setelah
-              menu, cari, pindai, notifikasi, dan profil — dan "Daftarkan
-              Pohon" butuh 158px. Dipotong jadi "Daftarkan ...", yang tidak
-              memberi tahu apa pun; dua baris memberi judul utuh. */}
-          <h1 className="gjr-display text-base sm:text-xl font-bold text-ink leading-tight line-clamp-2 mr-auto">{title}</h1>
+          {/* Judul di ponsel: SATU baris, utuh. Dulu bilah atas hanya
+              menyisakan 116px untuk judul, dan 5 dari 9 judul panjang pecah
+              dua baris (temuan F35 laporan uji UI/UX). Ruangnya kini dilebarkan
+              ke ±144px — jarak antarikon 8→4px dan tepi 16→12px — dan hurufnya
+              15px; diukur, semua judul Indonesia muat kecuali "Perbandingan
+              Kelompok" (177px), yang punya titleShort sendiri.
+              line-clamp-2 tetap ada sebagai jaring pengaman: judul berbahasa
+              Inggris lebih panjang, dan judul utuh dua baris lebih baik
+              daripada dipotong menjadi "Daftarkan ...". */}
+          <h1 className="gjr-display min-w-0 text-[15px] sm:text-xl font-bold text-ink leading-tight line-clamp-2 mr-auto">
+            {titleShort ? (
+              <>
+                <span className="sm:hidden">{titleShort}</span>
+                <span className="hidden sm:inline">{title}</span>
+              </>
+            ) : title}
+          </h1>
 
           {/* Pemicu pencarian: kotak di layar lebar, ikon saja di layar sempit */}
           <button
@@ -78,7 +97,7 @@ export default function Topbar({ title, onOpenMobileNav, showPeriod = true }) {
           >
             <Search size={14} className="shrink-0" />
             <span className="text-xs truncate">{t("search_global")}…</span>
-            <kbd className="ml-auto text-[10px] font-mono-id bg-surface border border-line rounded px-1.5 py-0.5 shrink-0">⌘K</kbd>
+            <kbd className="ml-auto text-[11px] font-mono-id bg-surface border border-line rounded px-1.5 py-0.5 shrink-0">{TOMBOL_PINTAS}</kbd>
           </button>
           <IconButton icon={Search} label={t("search_global")} onClick={() => setSearchOpen(true)} className="md:hidden" />
 

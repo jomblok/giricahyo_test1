@@ -6,8 +6,9 @@ import { lazy, Suspense } from "react";
 // `false` saat build, sehingga cabang di bawah mati dan SELURUH src/dev/
 // tidak ikut ke bundel produksi. Diperiksa dengan menggeledah hasil build.
 const PanelAudit = import.meta.env.DEV ? lazy(() => import("./dev/PanelAudit")) : null;
-import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from "react-router-dom";
 import { useAuth } from "./lib/AuthContext";
+import { tujuanSetelahMasuk } from "./lib/tujuanMasuk";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PageFallback from "./components/PageFallback";
@@ -154,5 +155,9 @@ export default function App() {
 
 function LoginRedirect() {
   const { user } = useAuth();
-  return user ? <Navigate to="/" replace /> : <LoginPage />;
+  const location = useLocation();
+  // Tujuan yang sama dengan LoginPage setelah masuk — kalau tidak, komponen
+  // ini yang lebih dulu bereaksi pada user yang baru terisi, dan pengguna
+  // yang datang dari halaman pohon tetap terlempar ke dashboard.
+  return user ? <Navigate to={tujuanSetelahMasuk(location)} replace /> : <LoginPage />;
 }

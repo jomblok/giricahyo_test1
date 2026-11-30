@@ -240,7 +240,7 @@ function CarbonFundSection() {
                                   onClick={() => toggleRincian(g.kunci)}
                                   aria-expanded={terbuka}
                                   title={terbuka ? t("income_hide_entries") : t("income_show_entries")}
-                                  className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-[10px] text-ink-faint transition-colors hover:bg-brand-soft hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                                  className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-[11px] text-ink-faint transition-colors hover:bg-brand-soft hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                                 >
                                   <ChevronDown
                                     size={12}
@@ -251,7 +251,7 @@ function CarbonFundSection() {
                               ) : satu.tree_adoption_id ? (
                                 <span
                                   title={t("income_locked_note")}
-                                  className="inline-flex items-center gap-1 text-[10px] text-ink-faint"
+                                  className="inline-flex items-center gap-1 text-[11px] text-ink-faint"
                                 >
                                   <FileCheck size={11} className="shrink-0" />
                                   {t("linked_to_certificate")}
@@ -363,7 +363,7 @@ function CarbonFundSection() {
                         {/* Jumlah transaksi ikut ditulis: Rp 60.000 dari tiga
                             sertifikat kecil berbeda artinya dengan Rp 60.000
                             dari satu sertifikat besar. */}
-                        <span className="block text-[10px] tabular text-ink-faint">
+                        <span className="block text-[11px] tabular text-ink-faint">
                           {x.count}&times; &middot; {totalPaket > 0 ? Math.round((x.total / totalPaket) * 100) : 0}%
                         </span>
                       </div>
@@ -378,7 +378,7 @@ function CarbonFundSection() {
                     filter bulan/tahun diganti. */}
                 {distribution.length > 0 && (
                   <div className="mt-4 border-t border-line pt-3">
-                    <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-ink-faint">
+                    <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink-faint">
                       {t("fund_distribution")}
                     </p>
                     <div className="space-y-1.5">
@@ -415,17 +415,17 @@ function CarbonFundSection() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-surface-sub rounded-xl p-4">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-1">{t("total")}</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint mb-1">{t("total")}</p>
                 <p className="text-xl font-bold text-ink tabular">{formatRupiah(drillComponent.amount ?? 0)}</p>
               </div>
               <div className="bg-surface-sub rounded-xl p-4">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-1">{t("fund_distribution")}</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint mb-1">{t("fund_distribution")}</p>
                 <p className="text-xl font-bold text-ink tabular">{drillComponent.percentage}%</p>
               </div>
             </div>
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint mb-2">
                 {t("income_fund_records")}
               </p>
               {(incomeRows ?? []).length === 0 ? (

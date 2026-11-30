@@ -28,11 +28,11 @@ export default function TopContributorsCard({ topFarmers = [] }) {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-ink truncate">{f.name}</p>
-              <p className="text-[10px] text-ink-faint truncate">{f.group_coop ?? f.groupCoop}</p>
+              <p className="text-[11px] text-ink-faint truncate">{f.group_coop ?? f.groupCoop}</p>
             </div>
             <p className="text-[13px] font-bold text-ink tabular shrink-0">
               {formatNumber(f.total_co2_kg ?? f.totalCo2Kg ?? 0, 1)}
-              <span className="text-[10px] font-medium text-ink-faint ml-0.5">kg</span>
+              <span className="text-[11px] font-medium text-ink-faint ml-0.5">kg</span>
             </p>
           </div>
         ))}

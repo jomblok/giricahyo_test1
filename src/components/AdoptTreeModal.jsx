@@ -28,7 +28,7 @@ import { Button, HealthBadge, FormStep } from "./ui";
 
 export default function AdoptTreeModal({ isOpen, onClose, tree, onAdopted }) {
   const panelRef = useModalBehavior(isOpen, onClose);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const toast = useToast();
 
   const [tier, setTier] = useState("tree_1");
@@ -141,7 +141,7 @@ export default function AdoptTreeModal({ isOpen, onClose, tree, onAdopted }) {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] uppercase tracking-wide text-ink-faint">
+                <p className="text-[11px] uppercase tracking-wide text-ink-faint">
                   {t("total_payment")}
                 </p>
                 <p className="text-xl font-bold tabular-nums text-warn">
@@ -149,7 +149,7 @@ export default function AdoptTreeModal({ isOpen, onClose, tree, onAdopted }) {
                 </p>
                 {terpilih && (
                   <p className="text-xs text-ink-muted">
-                    {terpilih.name}
+                    {lang === "en" ? terpilih.nameEn ?? terpilih.name : terpilih.name}
                   </p>
                 )}
                 {/* Masa berlaku SENGAJA tidak ditampilkan di sini: katalog

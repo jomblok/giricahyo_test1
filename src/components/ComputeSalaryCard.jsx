@@ -74,7 +74,7 @@ export default function ComputeSalaryCard() {
 
         <div className="flex flex-wrap items-end gap-2">
           <div className="min-w-[9rem] flex-1">
-            <label className="mb-1.5 block text-[10px] uppercase tracking-wide text-ink-faint">
+            <label className="mb-1.5 block text-[11px] uppercase tracking-wide text-ink-faint">
               {t("salary_period")}
             </label>
             <Select
@@ -95,11 +95,11 @@ export default function ComputeSalaryCard() {
           <div className="space-y-3 border-t border-line pt-4">
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               <div>
-                <dt className="text-[10px] uppercase tracking-wide text-ink-faint">CO₂ total</dt>
+                <dt className="text-[11px] uppercase tracking-wide text-ink-faint">CO₂ total</dt>
                 <dd className="tabular-nums text-ink">{formatNumber(hasil.total_co2, 0)} kg</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-wide text-ink-faint">
+                <dt className="text-[11px] uppercase tracking-wide text-ink-faint">
                   Dana gaji ({hasil.persen}%)
                 </dt>
                 <dd className="tabular-nums font-bold text-warn">{formatRupiah(hasil.dana_gaji)}</dd>
@@ -109,7 +109,7 @@ export default function ComputeSalaryCard() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[22rem] text-sm">
                 <thead>
-                  <tr className="border-b border-line text-left text-[10px] uppercase tracking-wide text-ink-faint">
+                  <tr className="border-b border-line text-left text-[11px] uppercase tracking-wide text-ink-faint">
                     <th scope="col" className="py-2 pr-3 font-semibold">Petani</th>
                     <th scope="col" className="py-2 px-3 font-semibold text-right">{t("salary_proportion")}</th>
                     <th scope="col" className="py-2 pl-3 font-semibold text-right">{t("salary_final")}</th>

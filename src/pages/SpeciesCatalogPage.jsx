@@ -64,6 +64,9 @@ function AddSpeciesForm({ onSave, onCancel, saving, t, awal = null }) {
   function validate() {
     const e = {};
     if (!form.name.trim()) e.name = "Nama lokal wajib diisi";
+    // Wajib sejak rapat koperasi: setiap jenis harus punya nama lokal DAN
+    // nama latin — nama latin dicetak di sertifikat pembeli.
+    if (!form.scientific_name.trim()) e.scientific_name = "Nama latin wajib diisi";
     if (!form.density_rho || isNaN(form.density_rho) || Number(form.density_rho) < 0.1 || Number(form.density_rho) > 1.5)
       e.density_rho = "Densitas kayu wajib 0.1 – 1.5";
     return e;
@@ -77,7 +80,7 @@ function AddSpeciesForm({ onSave, onCancel, saving, t, awal = null }) {
     }
     onSave({
       name: form.name.trim(),
-      scientific_name: form.scientific_name.trim() || null,
+      scientific_name: form.scientific_name.trim(),
       density_rho: Number(form.density_rho),
       density_source: form.density_source.trim() || null,
       density_reference: form.density_reference.trim() || null,
@@ -99,13 +102,13 @@ function AddSpeciesForm({ onSave, onCancel, saving, t, awal = null }) {
         <Field label="Nama Lokal" error={errors.name} required>
           <input type="text" placeholder="Contoh: Jati" value={form.name} onChange={(e) => handleField("name", e.target.value)} className={inputCls(errors.name)} />
         </Field>
-        <Field label={t("species_scientific_name")} hint="opsional">
+        <Field label={t("species_scientific_name")} error={errors.scientific_name} required>
           <input
             type="text"
             placeholder="Contoh: Tectona grandis"
             value={form.scientific_name}
             onChange={(e) => handleField("scientific_name", e.target.value)}
-            className={inputCls() + " italic"}
+            className={inputCls(errors.scientific_name) + " italic"}
           />
         </Field>
         <Field label={t("species_wood_density")} hint="0.1 – 1.5 g/cm³" error={errors.density_rho} required>
@@ -236,7 +239,7 @@ function SpeciesCard({ species, treeCount, co2TotalKg, t, onDelete, onEdit }) {
 
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-surface-sub rounded-xl p-2.5 border border-line">
-          <span className="text-[10px] text-ink-faint block mb-0.5">{t("species_wood_density")}</span>
+          <span className="text-[11px] text-ink-faint block mb-0.5">{t("species_wood_density")}</span>
           <span className="text-sm font-bold font-mono-id text-ink tabular">{formatNumber(rho, 2)} g/cm³</span>
           {/* Sumbernya ditulis TEPAT DI BAWAH angkanya, dan ketiadaannya
               ditandai jelas. Densitas tanpa rujukan bukan cacat kecil: ia
@@ -246,14 +249,14 @@ function SpeciesCard({ species, treeCount, co2TotalKg, t, onDelete, onEdit }) {
                 belum punya sumber rujukan — dipotong, peringatannya justru
                 yang hilang lebih dulu. Membungkus dua baris jauh lebih baik
                 daripada menyembunyikan separuh kalimatnya. */
-            className={`mt-1 block text-[9px] leading-tight ${sumber ? "text-ink-faint" : "text-warn"}`}
+            className={`mt-1 block text-[11px] leading-tight ${sumber ? "text-ink-faint" : "text-warn"}`}
             title={sumber || t("density_source_missing")}
           >
             {sumber || t("density_source_missing")}
           </span>
         </div>
         <div className="bg-surface-sub rounded-xl p-2.5 border border-line">
-          <span className="text-[10px] text-ink-faint block mb-0.5">{t("species_tree_count")}</span>
+          <span className="text-[11px] text-ink-faint block mb-0.5">{t("species_tree_count")}</span>
           <span className="text-sm font-bold text-ink tabular">{formatNumber(treeCount)}</span>
         </div>
       </div>

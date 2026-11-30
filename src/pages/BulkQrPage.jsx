@@ -178,7 +178,7 @@ export default function BulkQrPage() {
                             teridentifikasi pasti)" yang terpotong jadi "Johar
                             (belum ter…" menyembunyikan justru peringatan yang
                             seharusnya menahan operator sebelum mencetak. */}
-                        <span className="block line-clamp-2 leading-tight text-[10px] text-ink-muted">{p.species}</span>
+                        <span className="block line-clamp-2 leading-tight text-[11px] text-ink-muted">{p.species}</span>
                       </span>
                     </button>
                   );

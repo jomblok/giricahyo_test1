@@ -62,7 +62,7 @@ export default function PublicImpactPage() {
 
                 {data.species?.length > 0 && (
                   <div className="mt-4">
-                    <p className="mb-1.5 text-[10px] uppercase tracking-wide text-ink-faint">
+                    <p className="mb-1.5 text-[11px] uppercase tracking-wide text-ink-faint">
                       {t("species_supported")}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -94,7 +94,7 @@ export default function PublicImpactPage() {
               {/* Metodologi ikut ditampilkan di halaman publik. Angka karbon
                   yang dibagikan ke luar tanpa rumusnya adalah klaim tanpa
                   dasar, dan halaman ini justru dibuat untuk dibagikan. */}
-              <p className="mt-4 px-1 text-[10px] leading-relaxed text-ink-faint">
+              <p className="mt-4 px-1 text-[11px] leading-relaxed text-ink-faint">
                 {t("sheet_methodology")}
               </p>
             </>

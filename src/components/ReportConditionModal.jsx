@@ -212,7 +212,10 @@ export default function ReportConditionModal({ isOpen, onClose, tree, onSent }) 
               <Button variant="ghost" type="button" onClick={onClose}>{t("cancel")}</Button>
               <Button type="button" onClick={kirim} disabled={mengirim || memproses || !kondisi}>
                 {mengirim ? <Loader2 size={15} className="animate-spin" /> : null}
-                {t("send_report")}
+                {/* Label ikut berganti, bukan cuma ikon kecil di sampingnya:
+                    di server online pengiriman bisa lebih dari satu detik,
+                    dan penguji tidak melihat tanda apa pun selama itu (F16). */}
+                {t(mengirim ? "sending_report" : "send_report")}
               </Button>
             </div>
           </div>

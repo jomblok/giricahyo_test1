@@ -37,7 +37,7 @@ export default function GroupComparisonPage() {
   const pohonTerbanyak = Math.max(1, ...baris.map((f) => f.tree_count));
 
   return (
-    <AppShell title={t("group_comparison")} wide showPeriod={false}>
+    <AppShell title={t("group_comparison")} titleShort={t("group_comparison_short")} wide showPeriod={false}>
       <div className="gjr-stagger space-y-5">
         <p className="px-1 max-w-2xl text-xs text-ink-muted">{t("group_comparison_desc")}</p>
 
@@ -59,7 +59,7 @@ export default function GroupComparisonPage() {
 
                   <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3">
                     <div>
-                      <p className="flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-faint">
+                      <p className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-ink-faint">
                         <TreeDeciduous size={11} /> {t("trees_label")}
                       </p>
                       <p className="text-lg font-bold tabular-nums text-ink">{formatNumber(f.tree_count)}</p>
@@ -67,39 +67,39 @@ export default function GroupComparisonPage() {
                     </div>
 
                     <div>
-                      <p className="flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-faint">
+                      <p className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-ink-faint">
                         <Wind size={11} /> kg CO₂
                       </p>
                       <p className="text-lg font-bold tabular-nums text-ink">{formatNumber(f.co2_kg, 0)}</p>
                       {/* Porsi terhadap CO₂ desa — angka yang paling sering
                           mengejutkan, karena tidak sejalan dengan jumlah pohon. */}
                       <Batang persen={f.co2_share} nada="bg-warn" />
-                      <p className="mt-0.5 text-[10px] tabular-nums text-ink-faint">
+                      <p className="mt-0.5 text-[11px] tabular-nums text-ink-faint">
                         {formatNumber(f.co2_share, 1)}% {t("of_village")}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-[10px] uppercase tracking-wide text-ink-faint">{t("co2_per_tree")}</p>
+                      <p className="text-[11px] uppercase tracking-wide text-ink-faint">{t("co2_per_tree")}</p>
                       <p className="text-lg font-bold tabular-nums text-ink">{formatNumber(f.co2_rata, 0)}</p>
-                      <p className="mt-0.5 text-[10px] text-ink-faint">kg / {t("tree").toLowerCase()}</p>
+                      <p className="mt-0.5 text-[11px] text-ink-faint">kg / {t("tree").toLowerCase()}</p>
                     </div>
 
                     <div>
-                      <p className="flex items-center gap-1 text-[10px] uppercase tracking-wide text-ink-faint">
+                      <p className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-ink-faint">
                         <CalendarClock size={11} /> {t("overdue_trees")}
                       </p>
                       <p className={`text-lg font-bold tabular-nums ${f.tertinggal > 0 ? "text-warn" : "text-good"}`}>
                         {formatNumber(f.tertinggal)}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-ink-faint">
+                      <p className="mt-0.5 text-[11px] text-ink-faint">
                         &gt; {data?.stale_days} {t("days_short")}
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-                    <span className="text-[10px] uppercase tracking-wide text-ink-faint">{t("tree_condition")}</span>
+                    <span className="text-[11px] uppercase tracking-wide text-ink-faint">{t("tree_condition")}</span>
                     <Badge tone="good">{formatNumber(f.baik)} {t("health_baik")}</Badge>
                     {f.sedang > 0 && <Badge tone="warn">{formatNumber(f.sedang)} {t("health_sedang")}</Badge>}
                     {f.buruk > 0 && <Badge tone="bad">{formatNumber(f.buruk)} {t("health_buruk")}</Badge>}

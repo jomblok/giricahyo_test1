@@ -59,7 +59,7 @@ export default function KartuJenis({ jenis, aktif, onPilih }) {
                   boleh lewat tanpa keterangan: di sistem MRV, gambar tanpa
                   penanda akan dibaca sebagai dokumentasi lapangan. */}
               {gambar.sementara && (
-                <span className="pointer-events-none absolute right-1.5 top-1.5 rounded-full bg-ink/70 px-1.5 py-0.5 text-[10px] font-semibold text-surface">
+                <span className="pointer-events-none absolute right-1.5 top-1.5 rounded-full bg-ink/70 px-1.5 py-0.5 text-[11px] font-semibold text-surface">
                   {t("illustration")}
                 </span>
               )}

@@ -31,7 +31,19 @@ export default function VerifyReportsPage() {
   const [saring, setSaring] = useState("menunggu");
 
   const { data, loading, error, refetch } = useApi(() => reportApi.list(saring), [saring]);
-  const laporan = data?.reports ?? [];
+
+  // Laporan yang baru disetujui/ditolak langsung hilang dari antrean dan
+  // angka "Menunggu" langsung turun, tanpa menunggu refetch kembali dari
+  // server — dulu angkanya basi beberapa detik setelah menolak (F34).
+  // Dikosongkan lagi begitu data baru tiba, karena data itulah yang benar.
+  const [terproses, setTerproses] = useState(() => new Set());
+  const [dataLalu, setDataLalu] = useState(data);
+  if (data !== dataLalu) {
+    setDataLalu(data);
+    setTerproses(new Set());
+  }
+  const laporan = (data?.reports ?? []).filter((r) => !terproses.has(r.id));
+  const menunggu = Math.max(0, (data?.menunggu ?? 0) - (saring === "menunggu" ? terproses.size : 0));
 
   return (
     <AppShell title={t("nav_verify")} showPeriod={false}>
@@ -56,8 +68,8 @@ export default function VerifyReportsPage() {
               }`}
             >
               {t(`status_${s}`)}
-              {s === "menunggu" && data?.menunggu > 0 && (
-                <span className="ml-1.5 tabular-nums">({data.menunggu})</span>
+              {s === "menunggu" && menunggu > 0 && (
+                <span className="ml-1.5 tabular-nums">({menunggu})</span>
               )}
             </button>
           ))}
@@ -73,7 +85,7 @@ export default function VerifyReportsPage() {
           ) : (
             <div className="space-y-4">
               {laporan.map((r) => (
-                <KartuLaporan key={r.id} laporan={r} onSelesai={refetch} t={t} toast={toast} />
+                <KartuLaporan key={r.id} laporan={r} onSelesai={() => { setTerproses((p) => new Set(p).add(r.id)); refetch(); }} t={t} toast={toast} />
               ))}
             </div>
           )}
@@ -157,7 +169,7 @@ function KartuLaporan({ laporan, onSelesai, t, toast }) {
             </dl>
           ) : (
             <p className="text-sm text-ink">
-              {t("new_condition")}: <strong>{t(`health_${p.health_status}`)}</strong>
+              {t("reported_condition")}: <strong>{t(`health_${p.health_status}`)}</strong>
             </p>
           )}
 
@@ -247,7 +259,7 @@ function KartuLaporan({ laporan, onSelesai, t, toast }) {
 function Baris({ label, nilai }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] uppercase tracking-wide text-ink-faint">{label}</dt>
+      <dt className="text-[11px] uppercase tracking-wide text-ink-faint">{label}</dt>
       <dd className="truncate text-ink tabular-nums">{nilai}</dd>
     </div>
   );

@@ -45,7 +45,7 @@ export default function NotificationsBell() {
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-bad text-[9px] font-bold text-surface flex items-center justify-center tabular">
+          <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-bad text-[11px] font-bold text-surface flex items-center justify-center tabular">
             {unreadCount}
           </span>
         )}
@@ -94,7 +94,7 @@ export default function NotificationsBell() {
                         <Badge tone={g.tone}>{g.count}</Badge>
                       </p>
                       <p className="text-[11px] text-ink-muted mt-0.5">{g.desc ?? t(`notif_${g.id}_desc`)}</p>
-                      <p className="text-[10px] text-ink-faint mt-1 font-mono-id truncate">
+                      <p className="text-[11px] text-ink-faint mt-1 font-mono-id truncate">
                         {g.preview ?? (
                           g.trees.slice(0, 3).map((tr) => tr.id).join(" · ") +
                           (g.trees.length > 3 ? ` +${g.trees.length - 3}` : "")

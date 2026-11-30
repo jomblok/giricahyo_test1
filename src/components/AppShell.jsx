@@ -14,7 +14,7 @@ import { usePresentation } from "../lib/PresentationContext";
 
 const COLLAPSE_KEY = "gjr_sidebar_collapsed";
 
-export default function AppShell({ title, children, showPeriod = true, wide = false }) {
+export default function AppShell({ title, titleShort, children, showPeriod = true, wide = false }) {
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem(COLLAPSE_KEY) === "1"; } catch { return false; }
   });
@@ -54,6 +54,7 @@ export default function AppShell({ title, children, showPeriod = true, wide = fa
       <div className={`transition-[padding] duration-200 ${collapsed ? "lg:pl-[68px]" : "lg:pl-60"}`}>
         <Topbar
           title={title}
+          titleShort={titleShort}
           onOpenMobileNav={() => setMobileOpen(true)}
           showPeriod={showPeriod}
         />

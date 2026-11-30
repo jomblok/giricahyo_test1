@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { X, TreeDeciduous, User, Wind, ShieldCheck, AlertTriangle, Loader2, Camera, ImageOff, ChevronLeft, ChevronRight, MapPin, Download, Calendar, Ruler } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
 import { treeApi } from "../lib/api";
-import { formatNumber, formatDate } from "../lib/format";
+import { formatNumber, formatDate, formatUkuran } from "../lib/format";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
 import { HealthBadge } from "./ui";
 import { tautanPohon } from "../lib/tautanPublik";
@@ -65,7 +65,7 @@ function PhotoTimeline({ photos = [] }) {
 
         {/* Counter */}
         {photos.length > 1 && (
-          <span className="absolute bottom-2 right-2 text-[10px] bg-forest-950/70 text-cream-50 px-2 py-0.5 rounded-full font-semibold backdrop-blur-sm">
+          <span className="absolute bottom-2 right-2 text-[11px] bg-forest-950/70 text-cream-50 px-2 py-0.5 rounded-full font-semibold backdrop-blur-sm">
             {active + 1} / {photos.length}
           </span>
         )}
@@ -81,10 +81,10 @@ function PhotoTimeline({ photos = [] }) {
             <span className="inline-flex items-center gap-1"><Calendar size={11} />{formatDate(current.measurement_date)}</span>
           )}
           {current.dbh_cm && (
-            <span className="inline-flex items-center gap-1"><Ruler size={11} />DBH: {current.dbh_cm} cm</span>
+            <span className="inline-flex items-center gap-1"><Ruler size={11} />DBH: {formatUkuran(current.dbh_cm)} cm</span>
           )}
           {current.height_m && (
-            <span className="inline-flex items-center gap-1"><TreeDeciduous size={11} />Tinggi: {current.height_m} m</span>
+            <span className="inline-flex items-center gap-1"><TreeDeciduous size={11} />Tinggi: {formatUkuran(current.height_m)} m</span>
           )}
         </div>
       </div>
@@ -209,7 +209,7 @@ export default function ScanResultModal({ treeId, role, onClose }) {
                   {(role === "admin" || role === "farmer") && (
                     <>
                       <InfoRow icon={Wind}          label="CO₂ Diserap"   value={`${formatNumber(tree.co2_eq_kg ?? tree.co2EqKg, 2)} kg CO₂e`} />
-                      <InfoRow icon={TreeDeciduous} label="DBH / Tinggi"  value={`${tree.dbh_cm ?? tree.dbhCm} cm / ${tree.height_m ?? tree.heightM} m`} />
+                      <InfoRow icon={TreeDeciduous} label="DBH / Tinggi"  value={`${formatUkuran(tree.dbh_cm ?? tree.dbhCm)} cm / ${formatUkuran(tree.height_m ?? tree.heightM)} m`} />
                       <InfoRow icon={User}          label="Tgl. Tanam"    value={formatDate(tree.planted_date ?? tree.plantedDate)} />
                     </>
                   )}
@@ -337,7 +337,7 @@ function InfoRow({ icon: Icon, label, value, mono }) {
     <div className="flex items-start gap-3 bg-surface-sub rounded-xl px-3.5 py-2.5">
       <Icon size={14} className="text-ink-faint shrink-0 mt-0.5" />
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-faint">{label}</p>
+        <p className="text-[11px] uppercase tracking-wide text-ink-faint">{label}</p>
         <p className={`text-sm font-medium text-ink ${mono ? "font-mono-id" : ""}`}>{value ?? "—"}</p>
       </div>
     </div>

@@ -174,7 +174,7 @@ export default function SearchPalette({ open, onClose }) {
               const Icon = GROUP_ICON[group.group] ?? FileText;
               return (
                 <div key={group.group} className="px-2 pb-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint px-3 pt-2 pb-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint px-3 pt-2 pb-1">
                     {t(`search_group_${group.group}`)}
                   </p>
                   {group.items.map((item) => {
@@ -209,7 +209,7 @@ export default function SearchPalette({ open, onClose }) {
           )}
         </div>
 
-        <div className="flex items-center gap-4 px-4 py-2 border-t border-line text-[10px] text-ink-faint">
+        <div className="flex items-center gap-4 px-4 py-2 border-t border-line text-[11px] text-ink-faint">
           <span><kbd className="font-mono-id">↑↓</kbd> {t("search_nav_hint")}</span>
           <span><kbd className="font-mono-id">↵</kbd> {t("search_open_hint")}</span>
           <span className="ml-auto"><kbd className="font-mono-id">esc</kbd></span>

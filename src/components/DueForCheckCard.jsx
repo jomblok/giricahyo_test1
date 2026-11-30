@@ -72,7 +72,7 @@ export default function DueForCheckCard({
           total > TAMPIL ? (
             <Link
               to={linkTo}
-              className="flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+              className="-my-2 flex min-h-8 items-center gap-1 py-2 text-xs font-medium text-brand hover:underline"
             >
               {t("see_all")} <ArrowRight size={13} />
             </Link>

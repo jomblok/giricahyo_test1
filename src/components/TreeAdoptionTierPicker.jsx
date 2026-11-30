@@ -14,7 +14,7 @@ import { TREE_ADOPTION_TIERS, formatRupiahShort } from "../lib/packageCatalog";
 import { useLanguage } from "../lib/LanguageContext";
 
 export default function TreeAdoptionTierPicker({ value, onChange }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <div className="space-y-2.5">
@@ -63,7 +63,7 @@ export default function TreeAdoptionTierPicker({ value, onChange }) {
                   lama, dan kartu yang namanya patah tetap menggeser harganya
                   turun 2px. Kalau ukuran nama diubah lagi, hitung ulang:
                   2 x ukuran x 1,25 (leading-tight). */}
-              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-brand-ink pr-6 leading-tight min-h-[1.75rem]">{tier.name}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-brand-ink pr-6 leading-tight min-h-[1.75rem]">{lang === "en" ? tier.nameEn ?? tier.name : tier.name}</p>
               <p className="text-lg font-bold text-ink tabular mt-0.5">{formatRupiahShort(tier.price)}</p>
               <p className="text-[11px] text-ink-faint mt-1">{t(tier.subtitle)}</p>
               <ul className="mt-2.5 space-y-1.5">

@@ -80,7 +80,7 @@ export default function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onClo
           {!isCollapsed && (
             <div className="leading-tight min-w-0">
               <p className="font-bold text-sm text-sidebar-ink truncate">Giricahyo Carbon</p>
-              <p className="text-[10px] text-sidebar-ink-muted truncate">Manajemen Bisnis Karbon</p>
+              <p className="text-[11px] text-sidebar-ink-muted truncate">Manajemen Bisnis Karbon</p>
             </div>
           )}
           {isMobile && (
@@ -91,7 +91,7 @@ export default function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onClo
         {/* Menu */}
         <nav className="flex-1 overflow-y-auto px-2.5 pb-3 space-y-1" aria-label="Menu utama">
           {!isCollapsed && main.length > 0 && (
-            <p className="text-[10px] font-bold uppercase tracking-wider text-sidebar-ink-muted px-3 pt-2 pb-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-sidebar-ink-muted px-3 pt-2 pb-1.5">
               {t("nav_group_main")}
             </p>
           )}
@@ -102,7 +102,7 @@ export default function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onClo
           {manage.length > 0 && (
             <>
               {!isCollapsed ? (
-                <p className="text-[10px] font-bold uppercase tracking-wider text-sidebar-ink-muted px-3 pt-4 pb-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-sidebar-ink-muted px-3 pt-4 pb-1.5">
                   {t("nav_group_manage")}
                 </p>
               ) : (

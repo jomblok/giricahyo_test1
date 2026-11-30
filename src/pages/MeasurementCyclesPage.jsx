@@ -152,7 +152,7 @@ export default function MeasurementCyclesPage() {
   const siklus = data?.cycles ?? [];
 
   return (
-    <AppShell title={t("measurement_cycles")} showPeriod={false}>
+    <AppShell title={t("measurement_cycles")} titleShort={t("measurement_cycles_short")} showPeriod={false}>
       <div className="gjr-stagger mx-auto max-w-3xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-xl text-xs text-ink-muted">{t("cycles_page_desc")}</p>
@@ -214,7 +214,7 @@ export default function MeasurementCyclesPage() {
                       type="button"
                       onClick={() => setRincianUntuk(rincianUntuk === c.id ? null : c.id)}
                       aria-expanded={rincianUntuk === c.id}
-                      className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-brand hover:underline"
+                      className="mt-1 flex min-h-8 items-center gap-1.5 text-xs font-medium text-brand hover:underline"
                     >
                       <Users size={13} /> {t("cycle_breakdown")}
                     </button>

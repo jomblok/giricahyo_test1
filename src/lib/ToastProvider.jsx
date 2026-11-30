@@ -42,8 +42,11 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
+      {/* Di bawah lg ada BottomNav setinggi ±56px di tepi bawah layar; toast
+          di bottom-4 jatuh tepat di atasnya dan menimpa menu serta isi kartu
+          terbawah (temuan F28). bottom-20 menaruhnya di atas BottomNav. */}
       <div
-        className="fixed bottom-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none"
+        className="fixed bottom-20 lg:bottom-4 right-4 z-[200] flex flex-col gap-2 pointer-events-none"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         aria-live="polite"
         aria-atomic="false"

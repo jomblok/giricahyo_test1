@@ -4,9 +4,17 @@ import { QRCodeSVG } from "qrcode.react";
 import { X, Printer, Award, ShieldCheck, TreePine, Sprout } from "lucide-react";
 import { useLanguage } from "../lib/LanguageContext";
 import { parseBasicCarbonTier, getCertificateLifecycle, formatRupiahShort, formatDuration } from "../lib/basicCarbon";
-import { formatDate } from "../lib/format";
+import { formatDate, formatNumber } from "../lib/format";
 import { ModalPortal } from './ui/ModalPortal';
 import { tautanPohon, asalPublik } from "../lib/tautanPublik";
+
+// Koordinat pohon untuk dicetak. Enam desimal ≈ ketelitian 10 cm — lebih
+// dari cukup untuk menemukan pohonnya, dan sama dengan presisi data survei.
+function koordinat(tree) {
+  const lat = Number(tree?.latitude), lng = Number(tree?.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) return "—";
+  return `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+}
 
 export default function CertificateModal({ isOpen, onClose, adoption }) {
   const panelRef = useModalBehavior(isOpen, onClose);
@@ -34,7 +42,9 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
             <div className="flex items-center gap-2">
               <Award className="text-warn" size={20} />
               <h3 className="font-bold text-base text-ink">
-                {lang === "en" ? "Official Carbon Credit Certificate" : "Sertifikat Adopsi Karbon Resmi"}
+                {/* Bukan "kredit karbon": program ini tidak menerbitkan kredit
+                    karbon tersertifikasi (temuan F04 laporan uji UI/UX). */}
+                {lang === "en" ? "Tree Adoption Certificate" : "Sertifikat Adopsi Pohon"}
               </h3>
             </div>
             <div className="flex items-center gap-3">
@@ -59,7 +69,7 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
           {/* Printable Certificate Frame */}
           <div
             ref={certRef}
-            className={`print-area print-area--certificate relative p-8 md:p-12 rounded-2xl border-8 border-double overflow-hidden shadow-inner font-serif ${
+            className={`print-area print-area--certificate relative p-6 md:p-8 rounded-2xl border-8 border-double overflow-hidden shadow-inner font-serif ${
               kedaluwarsa
                 // Sertifikat kedaluwarsa dibuat REDUP dan berbingkai abu, bukan
                 // sekadar diberi label. Warnanya sendiri yang memberi tahu —
@@ -99,7 +109,7 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
             </div>
 
             {/* Certificate Content */}
-            <div className="relative z-10 text-center space-y-6">
+            <div className="relative z-10 text-center space-y-4">
               {/* Header / Crest */}
               <div className="flex justify-center items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-forest-900 text-gold-400 flex items-center justify-center shadow-md">
@@ -136,9 +146,7 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
                 </p>
               ) : (
                 <p className="text-xs md:text-sm text-forest-800 max-w-xl mx-auto leading-relaxed">
-                  Atas kontribusi aktif dalam pelestarian lingkungan dan reduksi jejak karbon melalui adopsi pohon karbon jenis{" "}
-                  <strong className="text-forest-950">{adoption.tree?.species || "Pohon Karbon"}</strong> beridentitas resmi{" "}
-                  <span className="font-mono font-bold text-gold-700">{adoption.tree_id}</span> di Hutan Giricahyo.
+                  Atas dukungan adopsi satu pohon di Desa Giricahyo, Gunungkidul, yang dijaga oleh petani setempat.
                 </p>
               )}
 
@@ -146,63 +154,60 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
               {basicTier ? (
                 <div className="grid grid-cols-3 gap-4 max-w-md mx-auto my-6 bg-white/80 p-4 rounded-xl border border-cream-300 font-sans shadow-sm">
                   <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block flex items-center justify-center gap-1">
+                    <span className="text-[11px] text-forest-700/60 uppercase font-semibold block flex items-center justify-center gap-1">
                       <Sprout size={11} />Tingkat
                     </span>
                     <span className="text-sm md:text-base font-extrabold text-forest-900">{basicTier.name}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block">Masa Berlaku</span>
+                    <span className="text-[11px] text-forest-700/60 uppercase font-semibold block">Masa Berlaku</span>
                     <span className="text-xs md:text-sm font-bold text-forest-900">
                       {formatDuration(basicTier.months, lang)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block">Berlaku Hingga</span>
+                    <span className="text-[11px] text-forest-700/60 uppercase font-semibold block">Berlaku Hingga</span>
                     <span className="text-xs md:text-sm font-bold text-forest-900">
                       {lifecycle ? formatDate(lifecycle.expiresAt) : "—"}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-4 max-w-md mx-auto my-6 bg-white/80 p-4 rounded-xl border border-cream-300 font-sans shadow-sm">
-                  <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block">Serapan Karbon</span>
-                    <span className="text-sm md:text-base font-extrabold text-forest-900">
-                      {adoption.tree?.co2_eq_kg ? `${adoption.tree.co2_eq_kg} kg CO₂e` : "—"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block">Petani Pendamping</span>
-                    <span className="text-xs md:text-sm font-bold text-forest-900 truncate block">
-                      {adoption.tree?.farmer_name || adoption.tree?.farmer?.name || "Petani Lokal"}
-                    </span>
-                  </div>
-                  {/* Paket non-Basic-Carbon kini juga punya masa berlaku
-                      (expires_at dari server), jadi tanggal berakhirnya ikut
-                      dicetak. Kalau paketnya memang tanpa batas waktu,
-                      kolom ini kembali menampilkan tanggal adopsi. */}
-                  <div>
-                    <span className="text-[10px] text-forest-700/60 uppercase font-semibold block">
-                      {lifecycle ? "Berlaku Hingga" : "Tanggal Adopsi"}
-                    </span>
-                    <span className="text-xs md:text-sm font-bold text-forest-900">
-                      {lifecycle
-                        ? formatDate(lifecycle.expiresAt)
-                        : adoption.created_at ? new Date(adoption.created_at).toLocaleDateString("id-ID") : "—"}
-                    </span>
-                  </div>
-                </div>
+                // DETAIL POHON — isi yang diminta rapat koperasi: nama jenis,
+                // nama latin, lokasi GPS, dan jumlah total karbon pohon ini
+                // beserta petani yang menjaganya. Disusun sebagai satu tabel
+                // ringkas supaya seluruh sertifikat muat SATU lembar.
+                <dl className="max-w-xl mx-auto my-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 bg-white/80 px-5 py-4 rounded-xl border border-cream-300 font-sans text-left text-sm shadow-sm">
+                  {[
+                    ["ID Pohon", <span key="v" className="font-mono font-bold text-gold-700">{adoption.tree_id}</span>],
+                    ["Jenis", <span key="v" className="font-bold text-forest-950">{adoption.tree?.species || "—"}</span>],
+                    ["Nama Latin", <span key="v" className="italic text-forest-900">{adoption.tree?.jenis?.scientific_name || "belum teridentifikasi"}</span>],
+                    ["Lokasi GPS", <span key="v" className="font-mono text-forest-900">{koordinat(adoption.tree)}</span>],
+                    ["Total Karbon", <span key="v" className="font-extrabold text-forest-950">{adoption.tree?.co2_eq_kg != null ? `${formatNumber(Number(adoption.tree.co2_eq_kg), 2)} kg CO₂e` : "—"}</span>],
+                    ["Petani Penjaga", <span key="v" className="font-bold text-forest-900">{adoption.tree?.farmer_name || adoption.tree?.farmer?.name || "—"}</span>],
+                    // Paket non-Basic-Carbon punya masa berlaku (expires_at
+                    // dari server); kalau tidak, tanggal adopsinya yang dicetak.
+                    [lifecycle ? "Berlaku Hingga" : "Tanggal Adopsi",
+                      <span key="v" className="font-bold text-forest-900">
+                        {lifecycle ? formatDate(lifecycle.expiresAt) : adoption.adopted_date ? formatDate(adoption.adopted_date) : "—"}
+                      </span>],
+                  ].map(([label, nilai]) => (
+                    <div key={label} className="contents">
+                      <dt className="text-[11px] uppercase tracking-wide font-semibold text-forest-700/70 self-center">{label}</dt>
+                      <dd>{nilai}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
 
               {/* Footer / Signatures & QR */}
               <div className="pt-6 border-t border-cream-300 flex items-center justify-between text-left font-sans text-xs">
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase text-forest-700/60 font-semibold">Diotorisasi Oleh:</p>
+                  <p className="text-[11px] uppercase text-forest-700/60 font-semibold">Diotorisasi Oleh:</p>
                   <div className="h-10 border-b border-forest-900 w-36 flex items-end pb-1 font-semibold italic text-forest-900">
                     Tim Karbon Giricahyo
                   </div>
-                  <p className="text-[10px] font-bold text-forest-900">Ketiga Pengelola Program</p>
+                  <p className="text-[11px] font-bold text-forest-900">Ketiga Pengelola Program</p>
                 </div>
 
                 {/* QR Verification Code */}
@@ -213,7 +218,7 @@ export default function CertificateModal({ isOpen, onClose, adoption }) {
                     fgColor="#15392e"
                     bgColor="#FAF8F5"
                   />
-                  <span className="text-[9px] font-mono text-forest-700/60">Verifikasi QR</span>
+                  <span className="text-[11px] font-mono text-forest-700/60">Verifikasi QR</span>
                 </div>
               </div>
             </div>

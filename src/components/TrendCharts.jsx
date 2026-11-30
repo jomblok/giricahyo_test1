@@ -3,7 +3,7 @@ import {
   ResponsiveContainer, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, Tooltip, CartesianGrid, Legend,
 } from "recharts";
-import { TreeDeciduous } from "lucide-react";
+import { TreeDeciduous, TrendingUp } from "lucide-react";
 import { useApi, ApiState } from "../lib/useApi.jsx";
 import { dashboardApi, treeApi } from "../lib/api";
 import { useLanguage } from "../lib/LanguageContext";
@@ -125,6 +125,24 @@ function TrendCharts() {
       <ApiState loading={loading} error={error}
         skeleton={<div className="grid grid-cols-1 md:grid-cols-2 gap-4"><SkeletonChart /><SkeletonChart /></div>}
       >
+        {/* Tren butuh minimal dua tahun data. Datanya kini dihitung dari
+            pengukuran sungguhan (lihat DashboardController::trend), dan selama
+            baru ada satu survei, yang jujur adalah mengatakannya — dulu di
+            sini tergambar lima tahun angka isian yang tidak pernah terjadi. */}
+        {data.length < 2 ? (
+          <Card>
+            <EmptyState
+              icon={TrendingUp}
+              compact
+              title={t("trend_not_enough_title")}
+              description={
+                data.length === 1
+                  ? `${t("trend_not_enough_desc")} ${data[0].year}: ${formatNumber(data[0].totalCo2Ton, 1)} t CO₂ · ${formatNumber(data[0].totalTrees)} ${t("map_trees_unit")} · ${formatNumber(data[0].certificatesSold)} ${t(data[0].certificatesSold === 1 ? "certificate_one" : "trend_certificates_unit")}.`
+                  : t("trend_not_enough_desc_empty")
+              }
+            />
+          </Card>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Card>
             <p className="text-xs font-semibold text-ink-faint uppercase tracking-wide mb-4">
@@ -141,7 +159,7 @@ function TrendCharts() {
                 <Bar {...ANIMASI_SERI} dataKey="totalCo2Ton" name={t("co2_absorbed_ton_year")} fill={CHART.c1} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
-            <p className="text-[10px] text-ink-faint mt-2">{lang === "en" ? "Click a bar to see the trees behind it." : "Klik batang untuk melihat pohon di baliknya."}</p>
+            <p className="text-[11px] text-ink-faint mt-2">{lang === "en" ? "Click a bar to see the trees behind it." : "Klik batang untuk melihat pohon di baliknya."}</p>
           </Card>
 
           <Card>
@@ -166,6 +184,7 @@ function TrendCharts() {
             </ResponsiveContainer>
           </Card>
         </div>
+        )}
       </ApiState>
 
       {drillYear && <YearDrilldown year={drillYear} onClose={() => setDrillYear(null)} />}

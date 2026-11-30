@@ -30,11 +30,11 @@ function Langkah({ label, rumus, nilai, satuan, tebal }) {
     <div className="flex items-baseline justify-between gap-3 py-1.5">
       <div className="min-w-0">
         <p className={`text-xs ${tebal ? "font-semibold text-ink" : "text-ink-muted"}`}>{label}</p>
-        <p className="font-mono-id text-[10px] leading-snug text-ink-faint">{rumus}</p>
+        <p className="font-mono-id text-[11px] leading-snug text-ink-faint">{rumus}</p>
       </div>
       <p className={`shrink-0 tabular-nums text-sm ${tebal ? "font-bold text-brand" : "text-ink"}`}>
         {nilai == null ? "—" : formatNumber(Number(nilai), 2)}
-        <span className="ml-1 text-[10px] font-normal text-ink-faint">{satuan}</span>
+        <span className="ml-1 text-[11px] font-normal text-ink-faint">{satuan}</span>
       </p>
     </div>
   );
@@ -65,33 +65,33 @@ export default function CarbonChainCard({ measurement }) {
       </header>
 
       <div className="rounded-xl bg-surface-sub px-3 py-2.5">
-        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-faint">
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-faint">
           {t("measured_inputs")}
         </p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-2">
           <div className="min-w-0">
-            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(d, 1)}<span className="ml-0.5 text-[10px] font-normal text-ink-faint">cm</span></p>
-            <p className="text-[10px] text-ink-muted">DBH (D)</p>
+            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(d, 1)}<span className="ml-0.5 text-[11px] font-normal text-ink-faint">cm</span></p>
+            <p className="text-[11px] text-ink-muted">DBH (D)</p>
           </div>
           <div className="min-w-0">
-            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(h, 1)}<span className="ml-0.5 text-[10px] font-normal text-ink-faint">m</span></p>
-            <p className="text-[10px] text-ink-muted">{t("height")} (H)</p>
+            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(h, 1)}<span className="ml-0.5 text-[11px] font-normal text-ink-faint">m</span></p>
+            <p className="text-[11px] text-ink-muted">{t("height")} (H)</p>
           </div>
           <div className="min-w-0">
             {/* Kerapatan kayu TIDAK diukur di lapangan — ia dibaca dari katalog
                 jenis. Ditandai begitu supaya tidak terbaca sebagai hasil ukur. */}
-            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(rho, 2)}<span className="ml-0.5 text-[10px] font-normal text-ink-faint">g/cm³</span></p>
-            <p className="text-[10px] text-ink-muted">ρ · {t("species_catalog")}</p>
+            <p className="tabular-nums text-sm font-bold text-ink">{formatNumber(rho, 2)}<span className="ml-0.5 text-[11px] font-normal text-ink-faint">g/cm³</span></p>
+            <p className="text-[11px] text-ink-muted">ρ · {t("species_catalog")}</p>
           </div>
         </div>
       </div>
 
       <div className="mt-2 divide-y divide-line">
         <Langkah label="Biomassa atas permukaan" rumus="AGB = 0,0673 × (ρ·D²·H)^0,976" nilai={m.agb_kg} satuan="kg" />
-        <Langkah label="Biomassa bawah tanah" rumus="BGB = AGB × 0,24" nilai={m.bgb_kg} satuan="kg" />
+        <Langkah label="Biomassa bawah tanah" rumus="BGB = AGB × 0,26" nilai={m.bgb_kg} satuan="kg" />
         <Langkah label="Biomassa total" rumus="TB = AGB + BGB" nilai={m.total_biomass_kg} satuan="kg" />
-        <Langkah label="Simpanan karbon" rumus="C = TB × 0,47" nilai={m.carbon_stock_kg} satuan="kg" />
-        <Langkah label="Setara CO₂" rumus="CO₂ = C × 3,67" nilai={m.co2_eq_kg} satuan="kg" tebal />
+        <Langkah label="Simpanan karbon" rumus="C = TB × 0,5" nilai={m.carbon_stock_kg} satuan="kg" />
+        <Langkah label="Setara CO₂" rumus="CO₂ = C × 44/12" nilai={m.co2_eq_kg} satuan="kg" tebal />
       </div>
 
       {/* Rantai tanpa penanggung jawab masih bisa dibantah. Baris ini yang
@@ -100,7 +100,7 @@ export default function CarbonChainCard({ measurement }) {
           Pengukuran hasil impor survei memang tidak punya pencatat manusia —
           menulis "Dicatat oleh —" membuatnya terbaca seperti data yang hilang,
           padahal sumbernya sudah disebut tepat di sebelahnya. */}
-      <p className="mt-3 border-t border-line pt-2.5 text-[10px] leading-relaxed text-ink-faint">
+      <p className="mt-3 border-t border-line pt-2.5 text-[11px] leading-relaxed text-ink-faint">
         {m.recorded_by_name && (
           <>
             {t("chain_recorded")} <span className="font-semibold text-ink-muted">{m.recorded_by_name}</span>

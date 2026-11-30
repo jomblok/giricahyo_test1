@@ -173,7 +173,7 @@ export default function TreeGrowthChart({ treeId, defaultOpen = false }) {
                   <div className="mt-2 overflow-x-auto">
                     <table className="w-full text-left text-[11px]">
                       <thead>
-                        <tr className="border-b border-line text-[10px] uppercase tracking-wide text-ink-faint">
+                        <tr className="border-b border-line text-[11px] uppercase tracking-wide text-ink-faint">
                           <th className="py-1.5 pr-2 font-semibold">{t("date")}</th>
                           <th className="py-1.5 pr-2 text-right font-semibold">DBH</th>
                           <th className="py-1.5 pr-2 text-right font-semibold">{t("height")}</th>

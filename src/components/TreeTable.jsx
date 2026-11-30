@@ -2,7 +2,7 @@ import { memo, useState, useMemo } from "react";
 import { Search, TreeDeciduous, Camera, Trash2, HeartPulse, TrendingUp } from "lucide-react";
 import { useApi, ApiState } from "../lib/useApi.jsx";
 import { treeApi } from "../lib/api";
-import { formatDate, formatNumber } from "../lib/format";
+import { formatDate, formatNumber, formatUkuran } from "../lib/format";
 import ScanResultModal from "./ScanResultModal";
 import AddTreePhotoModal from "./AddTreePhotoModal";
 import { useAuth } from "../lib/AuthContext";
@@ -127,7 +127,7 @@ function TreeTable({ trees: propTrees, farmerId, jenisDipilih, onJenisChange, le
       cols.push({ key: "farmerName", header: t("farmer"), value: (r) => r.farmerName, cellClass: "text-ink-muted" });
     }
     cols.push(
-      { key: "dbhCm", header: "DBH (cm)", align: "right", value: (r) => r.dbhCm, cellClass: "text-ink-muted" },
+      { key: "dbhCm", header: "DBH (cm)", align: "right", value: (r) => r.dbhCm, render: (r) => formatUkuran(r.dbhCm), cellClass: "text-ink-muted" },
       { key: "healthStatus", header: t("health"),
         value: (r) => r.healthStatus,
         exportValue: (r) => t(`health_${r.healthStatus}`),
@@ -247,10 +247,12 @@ function TreeTable({ trees: propTrees, farmerId, jenisDipilih, onJenisChange, le
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint pointer-events-none" />
               <input
                 type="search"
-                placeholder={t("search_id_farmer")}
+                // Di halaman petani semua pohonnya milik dia sendiri — mencari
+                // "petani" di sana tidak bermakna (temuan F35).
+                placeholder={t(farmerId ? "search_tree_id" : "search_id_farmer")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                aria-label={t("search_id_farmer")}
+                aria-label={t(farmerId ? "search_tree_id" : "search_id_farmer")}
                 className="text-xs bg-surface-sub border border-line rounded-lg pl-8 pr-3 py-2 w-full sm:w-52 text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/40"
               />
             </div>

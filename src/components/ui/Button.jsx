@@ -25,10 +25,13 @@ const VARIANTS = {
   danger:    "bg-bad-soft text-bad hover:brightness-95 border border-transparent",
 };
 
+// min-h: tinggi tombol dulu murni dari padding, dan di laptop tombol
+// sekunder (Lihat Sertifikat, Unduh CSV, Cetak) hanya 26–30px — di bawah
+// ukuran nyaman untuk diklik (temuan F31 laporan uji UI/UX).
 const SIZES = {
-  sm: "text-[11px] px-2.5 py-1 gap-1 rounded-lg",
-  md: "text-xs px-3 py-1.5 gap-1.5 rounded-xl",
-  lg: "text-sm px-4 py-2.5 gap-2 rounded-xl",
+  sm: "text-xs min-h-8 px-2.5 py-1 gap-1 rounded-lg",
+  md: "text-xs min-h-9 px-3 py-1.5 gap-1.5 rounded-xl",
+  lg: "text-sm min-h-10 px-4 py-2.5 gap-2 rounded-xl",
 };
 
 export function Button({

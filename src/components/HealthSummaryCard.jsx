@@ -6,6 +6,7 @@ import { useLanguage } from "../lib/LanguageContext";
 import { useModalBehavior } from "../lib/useModalBehavior";
 import { Card, CardHeader, Badge, EmptyState, Skeleton, IconButton } from "./ui";
 import { ModalPortal } from './ui/ModalPortal';
+import { formatUkuran } from "../lib/format";
 
 const ORDER = ["baik", "sedang", "buruk"];
 
@@ -146,8 +147,8 @@ function TreeListModal({ status, onClose }) {
                       </div>
                     </div>
                     <div className="text-right flex flex-col items-end shrink-0">
-                      <span className="text-[10px] text-ink-faint uppercase tracking-wider mb-0.5 tabular">
-                        DBH {tree.dbh_cm ?? tree.dbhCm}cm
+                      <span className="text-[11px] text-ink-faint uppercase tracking-wider mb-0.5 tabular">
+                        DBH {formatUkuran(tree.dbh_cm ?? tree.dbhCm)} cm
                       </span>
                       <Badge tone="brand">{tree.co2_eq_kg ?? tree.co2EqKg} kg CO₂</Badge>
                     </div>

@@ -160,7 +160,7 @@ export default function ManageCertificatesPage() {
                   <InfoBlock label="Pohon"          value={`${a.tree_id} — ${a.tree?.species ?? "—"}`} mono />
                   <InfoBlock label="Petani Pemilik" value={a.tree?.farmer?.name ?? "—"} />
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-0.5">Buyer / Pendukung</p>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint mb-0.5">Buyer / Pendukung</p>
                     <button
                       type="button"
                       onClick={() => setOpenBuyerId(a.buyer_id ?? a.buyer?.id)}

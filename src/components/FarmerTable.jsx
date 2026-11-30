@@ -19,7 +19,7 @@ function FarmerTable() {
       render: (r) => (
         <>
           <p className="font-medium text-ink">{r.name}</p>
-          <p className="font-mono-id text-[10px] text-ink-faint">{r.id}</p>
+          <p className="font-mono-id text-[11px] text-ink-faint">{r.id}</p>
         </>
       ),
     },

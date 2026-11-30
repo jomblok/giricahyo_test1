@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Leaf, Eye, EyeOff, AlertCircle, ArrowRight, Mail, Lock } from "lucide-react";
 import { useAuth } from "../lib/AuthContext";
 import { publicApi } from "../lib/api";
+import { tujuanSetelahMasuk } from "../lib/tujuanMasuk";
 import { formatNumber } from "../lib/format";
 import Velaris from "../components/ui/Velaris";
 import GlowingEffect from "../components/ui/GlowingEffect";
@@ -29,7 +30,7 @@ const ROLE_DOT = {
 // Lima chip bernama lengkap akan membungkus jadi tiga baris, dan panel demo
 // kembali mendominasi form yang seharusnya jadi tokoh utama di sisi ini.
 const DEMO_ACCOUNTS = [
-  { short: "Admin",      name: "Koperasi Giricahyo", email: "admin@giricahyo.id", password: "admin123",  role: "admin",  desc: "Akses penuh seluruh dasbor" },
+  { short: "Admin",      name: "Koperasi Griya Jati Rasa", email: "admin@giricahyo.id", password: "admin123",  role: "admin",  desc: "Akses penuh seluruh dasbor" },
   { short: "Lokasi 1",   name: "Petani Lokasi 1",    email: "l1@giricahyo.id",    password: "petani123", role: "farmer", desc: "Petak survei Lokasi 1" },
   { short: "Lokasi 2",   name: "Petani Lokasi 2",    email: "l2@giricahyo.id",    password: "petani123", role: "farmer", desc: "Petak survei Lokasi 2" },
   { short: "Kelompok 3", name: "Kelompok 3",         email: "l3@giricahyo.id",    password: "petani123", role: "farmer", desc: "Petak survei Lokasi 3" },
@@ -156,7 +157,7 @@ function LiveStats({ stats, className = "" }) {
           <dd className="font-mono text-3xl font-medium tabular-nums text-cream-50 xl:text-[2.5rem]">
             {value}
           </dd>
-          <dt className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-cream-50/70">
+          <dt className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-cream-50/70">
             {label}
           </dt>
         </div>
@@ -168,6 +169,7 @@ function LiveStats({ stats, className = "" }) {
 export default function LoginPage() {
   const { login }  = useAuth();
   const navigate   = useNavigate();
+  const location   = useLocation();
   const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw]     = useState(false);
@@ -216,10 +218,17 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     if (!email || !password) { setError("Isi email dan password terlebih dahulu."); return; }
+    // Diperiksa di sini dulu, bukan menunggu server: dengan server Railway
+    // satu perjalanan pulang-pergi bisa lebih dari sedetik hanya untuk
+    // diberi tahu ada yang lupa menulis "@".
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Format email tidak valid. Contoh: nama@giricahyo.id");
+      return;
+    }
     setLoading(true);
     const result = await login(email, password);
     setLoading(false);
-    if (result.ok) navigate("/");
+    if (result.ok) navigate(tujuanSetelahMasuk(location), { replace: true });
     else setError(result.error);
   }
 
@@ -280,7 +289,7 @@ export default function LoginPage() {
           </div>
           <div>
             <p className="gjr-display text-lg font-bold leading-tight">Giricahyo Carbon</p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cream-50/70">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cream-50/70">
               Koperasi Griya Jati Rasa
             </p>
           </div>
@@ -374,20 +383,20 @@ export default function LoginPage() {
 
           <p
             className="gjr-rise mt-6 max-w-md text-[15px] leading-relaxed text-cream-50/50"
-            style={{ "--d": "1300ms" }}
+            style={{ "--d": "400ms" }}
           >
             Satu sistem untuk mencatat pohon, menghitung serapan karbonnya, dan
             memastikan hasilnya kembali ke petani yang merawatnya.
           </p>
 
-          <div className="gjr-rise mt-12 border-t border-cream-50/10 pt-8" style={{ "--d": "1700ms" }}>
+          <div className="gjr-rise mt-12 border-t border-cream-50/10 pt-8" style={{ "--d": "500ms" }}>
             <LiveStats stats={stats} />
           </div>
         </div>
 
         <p
-          className="gjr-rise relative font-mono text-[10px] uppercase tracking-[0.16em] text-cream-50/65"
-          style={{ "--d": "2050ms" }}
+          className="gjr-rise relative font-mono text-[11px] uppercase tracking-[0.16em] text-cream-50/65"
+          style={{ "--d": "600ms" }}
         >
           Desa Giricahyo · Purwosari · Gunungkidul · D.I. Yogyakarta
         </p>
@@ -419,7 +428,7 @@ export default function LoginPage() {
               <Leaf size={26} className="text-sage-300" strokeWidth={2} />
             </div>
             <h1 className="gjr-display text-3xl font-bold leading-tight">Giricahyo Carbon</h1>
-            <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-cream-50/70">
+            <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-cream-50/70">
               Manajemen Bisnis Karbon Komunitas
             </p>
             <LiveStats stats={stats} className="mt-8 border-t border-cream-50/10 pt-6" />
@@ -460,11 +469,11 @@ export default function LoginPage() {
                  kosong. */}
           <h2
             className="gjr-rise gjr-display text-center text-[1.75rem] font-normal uppercase leading-tight"
-            style={{ "--d": "260ms", letterSpacing: "0.18em" }}
+            style={{ "--d": "100ms", letterSpacing: "0.18em" }}
           >
             Login
           </h2>
-          <p className="gjr-rise mb-9 mt-3 text-center text-sm text-cream-50/75" style={{ "--d": "320ms" }}>
+          <p className="gjr-rise mb-9 mt-3 text-center text-sm text-cream-50/75" style={{ "--d": "150ms" }}>
             Gunakan akun yang diberikan pengurus koperasi.
           </p>
 
@@ -551,8 +560,8 @@ export default function LoginPage() {
               dalamnya — punya bobot visual setara form login itu sendiri,
               padahal ia cuma alat bantu demo. */}
           {SHOW_DEMO && (
-            <div className="gjr-rise mt-10 border-t border-cream-50/10 pt-6" style={{ "--d": "600ms" }}>
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-cream-50/65">
+            <div className="gjr-rise mt-10 border-t border-cream-50/10 pt-6" style={{ "--d": "250ms" }}>
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cream-50/65">
                 Akun demo — klik untuk mengisi
               </p>
               <div className="flex flex-wrap gap-2">

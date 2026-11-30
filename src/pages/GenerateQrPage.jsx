@@ -15,7 +15,9 @@ function hitungKarbon({ dbhCm, heightM, densityRho }) {
   const D=Number(dbhCm), H=Number(heightM), rho=Number(densityRho);
   if (!D||!H||!rho) return null;
   const agb = 0.0673*Math.pow(rho*D*D*H,0.976);
-  const bgb = agb*0.24, tb=agb+bgb, c=tb*0.47, co2=c*3.67;
+  // Konstanta sama dengan Tree::hitungCo2() di backend — pratinjau ini harus
+  // menunjukkan angka yang nanti benar-benar tersimpan.
+  const bgb = agb*0.26, tb=agb+bgb, c=tb*0.5, co2=c*44/12;
   return { agbKg:agb, bgbKg:bgb, tbKg:tb, cKg:c, co2EqKg:co2 };
 }
 function fmt(n,d=2) { return n==null?"—":n.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d}); }
@@ -550,9 +552,17 @@ export default function GenerateQrPage() {
                     <span>g/cm³</span>
                     <span className="text-ink-faint">— otomatis dari jenis {form.species || "pohon"}</span>
                   </p>
+                ) : !form.species ? (
+                  // Jenis belum dipilih: ρ MEMANG belum ada, dan akan terisi
+                  // sendiri. Dulu cabang di bawah tampil di sini, sehingga
+                  // form yang baru dibuka langsung berbunyi "tidak terisi
+                  // otomatis — isi manual" (temuan F22 laporan uji UI/UX).
+                  <p className={`mt-2.5 text-sm ${errors.densityRho ? "text-bad" : "text-ink-faint"}`}>
+                    Densitas kayu (ρ) terisi otomatis setelah jenis pohon dipilih.
+                  </p>
                 ) : (
                   <div className="mt-3">
-                    <Field label="Densitas (ρ)" hint="tidak terisi otomatis — isi manual, 0.1 – 1.5 g/cm³" error={errors.densityRho} required>
+                    <Field label="Densitas (ρ)" hint="tidak tersedia di katalog jenis ini — isi manual, 0.1 – 1.5 g/cm³" error={errors.densityRho} required>
                       <input type="number" min="0.1" max="1.5" step="0.01" placeholder="0.65" value={form.densityRho} onChange={(e)=>handleField("densityRho",e.target.value)} className={inputCls(errors.densityRho)}/>
                     </Field>
                   </div>
@@ -591,7 +601,7 @@ export default function GenerateQrPage() {
             <div className="border border-line rounded-xl overflow-hidden mb-4">
               <div className="bg-forest-900 px-4 py-3 flex items-center justify-between">
                 <span className="font-mono-id text-gold-500 text-xs">ID akan di-generate otomatis</span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${HEALTH_CHIP_ON_DARK[form.healthStatus]}`}>{t(`health_${form.healthStatus}`)}</span>
+                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${HEALTH_CHIP_ON_DARK[form.healthStatus]}`}>{t(`health_${form.healthStatus}`)}</span>
               </div>
               <div className="p-4 space-y-3 text-sm">
                 {[
@@ -619,7 +629,7 @@ export default function GenerateQrPage() {
                     <span className="text-base font-bold text-warn tabular">{fmt(carbon.co2EqKg)} kg CO₂e</span>
                   </div>
                 </div>
-                <p className="text-[10px] text-ink-faint mt-3">AGB = 0.0673×(ρ×D²×H)^0.976 · BGB = AGB×0.24 · C = TB×0.47 · CO₂ = C×3.67</p>
+                <p className="text-[11px] text-ink-faint mt-3">AGB = 0.0673×(ρ×D²×H)^0.976 · BGB = AGB×0.26 · C = TB×0.5 · CO₂ = C×44/12</p>
               </div>
             )}
             {saveError&&<div className="mb-3 flex items-center gap-2 bg-bad-soft text-bad text-xs rounded-xl px-3 py-2.5"><AlertCircle size={13} className="shrink-0"/>{saveError}</div>}
@@ -647,7 +657,7 @@ export default function GenerateQrPage() {
                 <p className="text-xs text-ink-muted">{form.species} · {selectedFarmer?.name}</p>
                 {carbon&&<p className="text-xs font-semibold text-brand">{fmt(carbon.co2EqKg)} kg CO₂e</p>}
               </div>
-              <p className="font-mono-id text-[9px] text-ink-faint break-all text-center max-w-xs">{qrValue}</p>
+              <p className="font-mono-id text-[11px] text-ink-faint break-all text-center max-w-xs">{qrValue}</p>
             </div>
             <div className="flex gap-3 mb-3 print:hidden">
               <button onClick={handleDownload} className="flex-1 flex items-center justify-center gap-2 bg-brand hover:opacity-90 text-surface font-semibold text-sm rounded-xl py-2.5 transition-colors"><Download size={15}/>Unduh SVG</button>

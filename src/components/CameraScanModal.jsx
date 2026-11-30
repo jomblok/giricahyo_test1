@@ -119,6 +119,7 @@ export default function CameraScanModal({ onResult, onClose }) {
   const [phase, setPhase]     = useState("starting");
   const [errMsg, setErrMsg]   = useState("");
   const [retryKey, setRetryKey] = useState(0); // increment = mount ulang effect
+  const [idManual, setIdManual] = useState("");
 
   const scannerRef   = useRef(null);
   const containerRef = useRef(null);
@@ -400,7 +401,7 @@ export default function CameraScanModal({ onResult, onClose }) {
             </div>
             <div>
               <p className="text-sm font-semibold leading-tight">Scan Barcode Pohon</p>
-              <p className="text-[10px] text-cream-50/75 leading-tight mt-0.5">
+              <p className="text-[11px] text-cream-50/75 leading-tight mt-0.5">
                 {phase === "starting" && "Menginisialisasi kamera…"}
                 {phase === "scanning" && "Kamera aktif — arahkan ke QR code"}
                 {phase === "error"    && "Kamera tidak dapat diakses"}
@@ -491,18 +492,44 @@ export default function CameraScanModal({ onResult, onClose }) {
             )}
           </div>
 
-          {/* Pesan error + tombol retry di bawah area kamera */}
+          {/* Jalan lain saat kamera tidak bisa dipakai: ketik ID yang
+              tercetak di label QR. Dulu di sini hanya ada pesan galat yang
+              SAMA dengan yang sudah tampil di area kamera (dua kali), dan
+              pengguna yang menolak izin kamera tidak punya jalan keluar
+              selain menutup jendela (temuan F18 laporan uji UI/UX). */}
           {phase === "error" && (
-            <div className="mt-4 flex items-start gap-2 bg-bad-soft text-bad text-xs rounded-xl p-3 leading-relaxed">
-              <XCircle size={14} className="shrink-0 mt-0.5" />
-              <p>{errMsg}</p>
-            </div>
+            <form
+              className="mt-4 flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const id = extractTreeId(idManual)?.toUpperCase();
+                if (id) onResult(id);
+              }}
+            >
+              <label htmlFor="id-pohon-manual" className="sr-only">ID pohon</label>
+              <input
+                id="id-pohon-manual"
+                value={idManual}
+                onChange={(e) => setIdManual(e.target.value)}
+                placeholder="Ketik ID pohon, mis. GJR-L1-001"
+                autoComplete="off"
+                className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2.5 font-mono-id text-xs text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-brand/40"
+              />
+              <button
+                type="submit"
+                disabled={!idManual.trim()}
+                className="shrink-0 rounded-xl bg-forest-900 px-4 py-2.5 text-xs font-semibold text-cream-50 transition-colors hover:bg-forest-800 disabled:opacity-50"
+              >
+                Buka
+              </button>
+            </form>
           )}
 
           {/* Tombol aksi */}
           <div className="mt-4 flex gap-2">
             {phase === "error" && (
               <button
+                type="button"
                 onClick={handleRetry}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-forest-900 hover:bg-forest-800 text-cream-50 transition-colors"
               >
@@ -518,6 +545,7 @@ export default function CameraScanModal({ onResult, onClose }) {
                 kamera keliru tidak punya jalan keluar sama sekali. */}
             {daftarKamera.length > 1 && phase !== "error" && (
               <button
+                type="button"
                 onClick={gantiKamera}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-medium text-ink-muted bg-surface-sub hover:bg-surface-hover transition-colors border border-line"
               >
@@ -526,6 +554,7 @@ export default function CameraScanModal({ onResult, onClose }) {
               </button>
             )}
             <button
+              type="button"
               onClick={handleClose}
               className="flex-1 py-2.5 rounded-xl text-xs font-medium text-ink-muted bg-surface-sub hover:bg-surface-hover transition-colors border border-line"
             >

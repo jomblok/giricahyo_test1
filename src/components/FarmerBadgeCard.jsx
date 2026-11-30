@@ -66,7 +66,7 @@ export default function FarmerBadgeCard({ farmerId, farmerName }) {
                     <div key={label} className="rounded-lg bg-surface-sub p-2 text-center">
                       <Icon size={13} className="mx-auto mb-1 text-ink-faint" />
                       <p className="text-sm font-bold tabular-nums text-ink">{value}</p>
-                      <p className="text-[10px] leading-tight text-ink-faint">{label}</p>
+                      <p className="text-[11px] leading-tight text-ink-faint">{label}</p>
                     </div>
                   ))}
                 </div>

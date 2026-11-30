@@ -559,9 +559,17 @@ html.presenting body {
   body * { visibility: hidden; }
   .print-area, .print-area * { visibility: visible; }
 
+  /* SATU lembar A4 mendatar (keputusan rapat koperasi: sertifikat ringkas
+     1 lembar). Halaman bernama, supaya ukuran dan margin ini tidak ikut
+     berlaku untuk cetakan lain — label QR massal dan laporan cetak punya
+     @page sendiri. overflow: hidden memastikan tidak ada sisa isi yang
+     tumpah ke halaman kedua. */
   .print-area--certificate {
+    page: sertifikat;
     position: fixed; left: 0; top: 0; width: 100vw; height: 100vh;
-    margin: 0; padding: 2rem; border-width: 12px !important;
+    margin: 0; padding: 1.25rem 2rem; border-width: 12px !important;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
   }
   .print-area--label {
     position: fixed; top: 50%; left: 50%;
@@ -598,6 +606,7 @@ html.presenting body {
   .print-area--sheet-list tr { break-inside: avoid; page-break-inside: avoid; }
 
   @page { margin: 10mm; }
+  @page sertifikat { size: A4 landscape; margin: 0; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -683,11 +692,14 @@ html.presenting body {
    panjang dan pelan. Kurva inilah yang membedakan animasi terasa mahal atau
    terasa seperti transisi bawaan. */
 @keyframes gjr-rise {
-  from { opacity: 0; transform: translateY(18px); filter: blur(10px); }
+  from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
   to   { opacity: 1; transform: none;             filter: blur(0);    }
 }
 .gjr-rise {
-  animation: gjr-rise .95s cubic-bezier(.16, 1, .3, 1) both;
+  /* 0,5 detik, bukan 0,95: dengan jeda bertingkat, isi kartu login dan
+     statistiknya dulu baru terbaca utuh 2–3 detik setelah halaman dibuka
+     (temuan F24 laporan uji UI/UX). */
+  animation: gjr-rise .5s cubic-bezier(.16, 1, .3, 1) both;
   animation-delay: var(--d, 0ms);
   /* Sedikit lebih tajam saat dianimasikan, mencegah teks tampak berkabut di
      layar non-retina selama blur berjalan. */

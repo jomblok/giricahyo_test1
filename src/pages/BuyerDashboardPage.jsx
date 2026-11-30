@@ -10,7 +10,7 @@ import CarbonEquivalents from "../components/CarbonEquivalents";
 import { useAuth } from "../lib/AuthContext";
 import { useApi, ApiState } from "../lib/useApi.jsx";
 import { buyerApi, treeApi } from "../lib/api";
-import { formatNumber, formatDate } from "../lib/format";
+import { formatNumber, formatDate, formatUkuran } from "../lib/format";
 import { useLanguage } from "../lib/LanguageContext";
 import { parseBasicCarbonTier, getCertificateLifecycle, formatRupiahShort, formatDuration } from "../lib/basicCarbon";
 import { labelPaketAdopsi } from "../lib/packageCatalog";
@@ -52,7 +52,7 @@ function KatalogAdopsi({ trees, onPilih }) {
   const sisa = trees.length - terlihat.length;
 
   return (
-    <section className="pt-6 border-t border-line">
+    <section id="pohon-tersedia" className="pt-6 border-t border-line scroll-mt-20">
       <div className="flex items-end justify-between mb-4 px-1">
         <div>
           <h2 className="text-sm font-bold text-ink flex items-center gap-2">
@@ -102,7 +102,7 @@ function KatalogAdopsi({ trees, onPilih }) {
                     Isinya mengikuti gambarnya. Menyebut foto sungguhan
                     sebagai "ilustrasi" sama menyesatkannya dengan tidak
                     memberi keterangan sama sekali. */}
-                <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-ink/70 px-2 py-0.5 text-[10px] font-semibold text-surface">
+                <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-ink/70 px-2 py-0.5 text-[11px] font-semibold text-surface">
                   {gambar.sementara ? t("illustration") : t("species_photo_not_this_tree")}
                 </span>
               </div>
@@ -110,7 +110,7 @@ function KatalogAdopsi({ trees, onPilih }) {
               {/* Header */}
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-[10px] text-brand font-mono-id tracking-widest">{tree.id}</p>
+                  <p className="text-[11px] text-brand font-mono-id tracking-widest">{tree.id}</p>
                   <h3 className="font-bold text-ink text-xl">{tree.species}</h3>
                   <div className="flex items-center gap-1.5 mt-1 text-xs text-ink-muted">
                     <User size={12} />
@@ -126,12 +126,12 @@ function KatalogAdopsi({ trees, onPilih }) {
               {/* Metrics */}
               <div className="grid grid-cols-2 gap-2 bg-surface-sub p-3 rounded-xl border border-line">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-ink-faint">CO₂ Diserap</p>
-                  <p className="font-semibold text-ink">{formatNumber(co2EqKg, 1)} <span className="text-[10px] font-normal opacity-70">kg</span></p>
+                  <p className="text-[11px] uppercase tracking-wider text-ink-faint">CO₂ Diserap</p>
+                  <p className="font-semibold text-ink">{formatNumber(co2EqKg, 1)} <span className="text-[11px] font-normal opacity-70">kg</span></p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-ink-faint">Tinggi</p>
-                  <p className="font-semibold text-ink">{formatNumber(heightM, 1)} <span className="text-[10px] font-normal opacity-70">m</span></p>
+                  <p className="text-[11px] uppercase tracking-wider text-ink-faint">Tinggi</p>
+                  <p className="font-semibold text-ink">{formatNumber(heightM, 1)} <span className="text-[11px] font-normal opacity-70">m</span></p>
                 </div>
               </div>
 
@@ -215,7 +215,7 @@ function PhotoTimeline({ photos = [] }) {
               onError={(e) => pakaiFotoTidakAda(e, `Foto ${idx + 1} tidak tersedia`)}
             />
             <div className="px-1.5 py-1 bg-surface">
-              <p className="text-[9px] text-ink-faint truncate">{p.measurement_date}</p>
+              <p className="text-[11px] text-ink-faint truncate">{p.measurement_date}</p>
             </div>
           </button>
         ))}
@@ -239,10 +239,10 @@ function PhotoTimeline({ photos = [] }) {
                 <span className="inline-flex items-center gap-1"><Calendar size={11} />{photos[expanded].measurement_date}</span>
               )}
               {photos[expanded].dbh_cm && (
-                <span className="inline-flex items-center gap-1"><Ruler size={11} />DBH: {photos[expanded].dbh_cm} cm</span>
+                <span className="inline-flex items-center gap-1"><Ruler size={11} />DBH: {formatUkuran(photos[expanded].dbh_cm)} cm</span>
               )}
               {photos[expanded].height_m && (
-                <span className="inline-flex items-center gap-1"><TreeDeciduous size={11} />Tinggi: {photos[expanded].height_m} m</span>
+                <span className="inline-flex items-center gap-1"><TreeDeciduous size={11} />Tinggi: {formatUkuran(photos[expanded].height_m)} m</span>
               )}
             </div>
           </div>
@@ -269,7 +269,7 @@ function BasicCarbonBuyerCard({ adoption, tier, onViewCertificate }) {
             <Sprout size={18} className="text-brand-ink" />
           </div>
           <div>
-            <p className="font-bold text-ink text-base">{tier.name}</p>
+            <p className="font-bold text-ink text-base">{lang === "en" ? tier.nameEn ?? tier.name : tier.name}</p>
             <p className="text-xs text-ink-muted">{t("basic_carbon_contribution_label")}</p>
           </div>
         </div>
@@ -287,7 +287,7 @@ function BasicCarbonBuyerCard({ adoption, tier, onViewCertificate }) {
       )}
 
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-wide text-ink-faint mb-1.5">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-ink-faint mb-1.5">
           {t("your_benefits")}
         </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -305,7 +305,7 @@ function BasicCarbonBuyerCard({ adoption, tier, onViewCertificate }) {
           <div className="flex items-center gap-2">
             <FileCheck size={16} className="text-warn shrink-0" />
             <div>
-              <p className="text-[10px] text-warn uppercase tracking-wide font-semibold">
+              <p className="text-[11px] text-warn uppercase tracking-wide font-semibold">
                 {t("official_certificate")}
               </p>
               <p className="font-mono-id text-xs font-bold text-ink">{adoption.certificate_no}</p>
@@ -355,7 +355,7 @@ function InstitutionalPackageCard({ adoption, info, onViewCertificate }) {
           <div className="flex items-center gap-2">
             <FileCheck size={16} className="text-warn shrink-0" />
             <div>
-              <p className="text-[10px] text-warn uppercase tracking-wide font-semibold">
+              <p className="text-[11px] text-warn uppercase tracking-wide font-semibold">
                 {t("official_certificate")}
               </p>
               <p className="font-mono-id text-xs font-bold text-ink">{adoption.certificate_no}</p>
@@ -440,6 +440,19 @@ export default function BuyerDashboardPage() {
                 koperasi, jadi kalimat ini tetap benar — tapi sekarang bukan
                 satu-satunya pilihan yang ditawarkan. */}
             <p className="text-sm text-ink-muted max-w-xs">{t("contact_coop_for_adoption")}</p>
+            {/* Jalan keluar yang bisa diklik. Dulu blok ini hanya menyuruh
+                menghubungi koperasi, padahal katalog adopsinya ada tepat di
+                bawah — di HP di luar layar (temuan F17 laporan uji UI/UX). */}
+            {availableTrees.length > 0 && (
+              <button
+                type="button"
+                onClick={() => document.getElementById("pohon-tersedia")?.scrollIntoView({ behavior: "smooth" })}
+                className="mt-1 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-surface hover:opacity-90 transition-opacity"
+              >
+                <Leaf size={16} />
+                {t("choose_tree_to_support")}
+              </button>
+            )}
           </div>
 
           <KatalogAdopsi trees={availableTrees} onPilih={setPohonDiadopsi} />
@@ -573,7 +586,7 @@ export default function BuyerDashboardPage() {
                           [t("adoption_package"), labelPaketAdopsi(a.package_name, a.package_tier)],
                         ].map(([lbl, val]) => (
                           <div key={lbl} className="bg-surface-sub rounded-xl p-3 text-center">
-                            <p className="text-[10px] uppercase tracking-wide text-ink-faint mb-1">{lbl}</p>
+                            <p className="text-[11px] uppercase tracking-wide text-ink-faint mb-1">{lbl}</p>
                             <p className="text-xs font-bold text-ink leading-tight">{val}</p>
                           </div>
                         ))}
@@ -594,7 +607,7 @@ export default function BuyerDashboardPage() {
                         >
                           <MapPin size={14} className="shrink-0" />
                           {t("visit_my_tree")}
-                          <span className="font-mono-id text-[10px] tabular-nums text-ink-faint">
+                          <span className="font-mono-id text-[11px] tabular-nums text-ink-faint">
                             {Number(tree.latitude).toFixed(4)}, {Number(tree.longitude).toFixed(4)}
                           </span>
                         </a>
@@ -632,7 +645,7 @@ export default function BuyerDashboardPage() {
                           <div className="flex items-center gap-2">
                             <FileCheck size={16} className="text-warn shrink-0" />
                             <div>
-                              <p className="text-[10px] text-warn uppercase tracking-wide font-semibold">
+                              <p className="text-[11px] text-warn uppercase tracking-wide font-semibold">
                                 {t("official_certificate")}
                               </p>
                               <p className="font-mono-id text-xs font-bold text-ink">{a.certificate_no}</p>

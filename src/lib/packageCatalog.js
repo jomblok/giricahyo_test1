@@ -57,6 +57,7 @@ export const TREE_ADOPTION_TIERS = [
   {
     key: "tree_1",
     name: "1 Pohon",
+    nameEn: "1 Tree",
     trees: 1,
     subtitle: "tree_adoption_1_subtitle",
     price: 150000,
@@ -71,6 +72,7 @@ export const TREE_ADOPTION_TIERS = [
   {
     key: "tree_5",
     name: "5 Pohon",
+    nameEn: "5 Trees",
     trees: 5,
     subtitle: "tree_adoption_5_subtitle",
     price: 700000,
@@ -86,6 +88,7 @@ export const TREE_ADOPTION_TIERS = [
   {
     key: "tree_10",
     name: "10 Pohon",
+    nameEn: "10 Trees",
     trees: 10,
     subtitle: "tree_adoption_10_subtitle",
     price: 1300000,

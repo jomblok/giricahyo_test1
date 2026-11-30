@@ -16,7 +16,7 @@ import { useApi, ApiState } from "../lib/useApi.jsx";
 import { useLanguage } from "../lib/LanguageContext";
 import { useToast } from "../lib/ToastContext";
 import { formatDate } from "../lib/format";
-import { Card, CardHeader, Badge, Button, EmptyState, SkeletonTable } from "./ui";
+import { Card, CardHeader, Badge, Button, SkeletonTable } from "./ui";
 
 function sisaHari(tanggal) {
   const ms = new Date(tanggal) - new Date();
@@ -66,14 +66,14 @@ export default function CertificateExpiryCard({ bisaPerpanjang = false, days = 9
       <div className="px-5 pb-5">
         <ApiState loading={loading} error={error} skeleton={<SkeletonTable rows={3} cols={4} />}>
           {daftar.length === 0 ? (
-            <EmptyState
-              icon={Clock}
-              title={t("none_yet")}
-              // no_reports_desc pernah dipakai di sini dan berbunyi "Laporan
-              // yang Anda kirim dari lapangan akan muncul di sini" — kalimat
-              // tentang laporan petani, di kartu tentang sertifikat.
-              description={`${t("no_expiring_certificates_desc")} ${days} ${t("days_short")}.`}
-            />
+            // Satu baris, bukan EmptyState berikon. Kabar "tidak ada yang
+            // akan berakhir" bukan hal yang perlu dilihat lebih dulu, tapi
+            // versi besarnya memakan setengah layar di atas tabel pohon yang
+            // justru dicari pembeli (temuan F27 laporan uji UI/UX).
+            <p className="flex items-center gap-2 text-sm text-ink-muted">
+              <Clock size={14} className="shrink-0 text-ink-faint" />
+              {`${t("no_expiring_certificates_desc")} ${days} ${t("days_short")}.`}
+            </p>
           ) : (
             <ul className="space-y-2.5">
               {daftar.map((a) => {
@@ -97,7 +97,7 @@ export default function CertificateExpiryCard({ bisaPerpanjang = false, days = 9
                     </div>
 
                     <div className="text-right">
-                      <p className="text-[10px] uppercase tracking-wide text-ink-faint">
+                      <p className="text-[11px] uppercase tracking-wide text-ink-faint">
                         {t("expires_on")}
                       </p>
                       <p className="text-sm tabular-nums text-ink">{formatDate(a.expires_at)}</p>

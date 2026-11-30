@@ -18,7 +18,7 @@ function Stat({ icon: Icon, label, value }) {
     <div className="bg-surface-sub rounded-xl p-3">
       <div className="flex items-center gap-1.5 text-ink-faint mb-1">
         <Icon size={12} />
-        <span className="text-[10px] font-bold uppercase tracking-wider">{label}</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider">{label}</span>
       </div>
       <p className="text-lg font-bold text-ink tabular leading-tight">{value}</p>
     </div>
@@ -41,7 +41,7 @@ export default function FarmerProfileDrawer({ farmerId, onClose }) {
         <aside ref={panelRef} className="gjr-drawer-r relative w-full max-w-md bg-surface border-l border-line shadow-2xl flex flex-col">
           <div className="flex items-center justify-between gap-3 p-5 border-b border-line shrink-0">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint">{t("farmer_profile")}</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint">{t("farmer_profile")}</p>
               <h3 className="font-bold text-ink truncate">{farmer?.name ?? farmerId}</h3>
             </div>
             <IconButton icon={X} label={t("close")} onClick={onClose} variant="secondary" />
@@ -73,7 +73,7 @@ export default function FarmerProfileDrawer({ farmerId, onClose }) {
               </div>
 
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-faint mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-faint mb-2">
                   {t("my_tree_inventory")}
                 </p>
                 {trees.length === 0 ? (

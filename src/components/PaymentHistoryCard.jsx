@@ -86,7 +86,7 @@ export default function PaymentHistoryCard({ adoptions = [] }) {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-line text-[10px] uppercase tracking-wide text-ink-faint">
+                <tr className="border-b border-line text-[11px] uppercase tracking-wide text-ink-faint">
                   <th className="py-2 pr-3 font-semibold">{t("date")}</th>
                   <th className="py-2 pr-3 font-semibold">{t("adoption_package")}</th>
                   <th className="py-2 pr-3 font-semibold">{t("certificate_no")}</th>
@@ -102,10 +102,10 @@ export default function PaymentHistoryCard({ adoptions = [] }) {
                     <td className="py-2.5 pr-3 text-ink">
                       {labelPaketAdopsi(a.package_name, a.package_tier)}
                       {a.tree_id && (
-                        <span className="ml-1.5 font-mono-id text-[10px] text-ink-faint">{a.tree_id}</span>
+                        <span className="ml-1.5 font-mono-id text-[11px] text-ink-faint">{a.tree_id}</span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-3 font-mono-id text-[10px] text-brand">
+                    <td className="py-2.5 pr-3 font-mono-id text-[11px] text-brand">
                       {a.certificate_no ?? "—"}
                     </td>
                     <td className="py-2.5 text-right font-semibold tabular-nums text-ink">

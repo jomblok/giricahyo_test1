@@ -113,7 +113,7 @@ export default function PrintReportPage() {
               </h2>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-line text-left text-[10px] uppercase tracking-wide text-ink-faint">
+                  <tr className="border-b border-line text-left text-[11px] uppercase tracking-wide text-ink-faint">
                     <th scope="col" className="py-2 pr-3 font-semibold">{t("species")}</th>
                     <th scope="col" className="py-2 px-3 text-right font-semibold">{t("total_trees")}</th>
                     <th scope="col" className="py-2 pl-3 text-right font-semibold">CO₂ (kg)</th>
@@ -139,7 +139,7 @@ export default function PrintReportPage() {
                 </h2>
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-line text-left text-[10px] uppercase tracking-wide text-ink-faint">
+                    <tr className="border-b border-line text-left text-[11px] uppercase tracking-wide text-ink-faint">
                       <th scope="col" className="py-2 pr-3 font-semibold">{t("nav_farmers")}</th>
                       <th scope="col" className="py-2 px-3 text-right font-semibold">CO₂ (kg)</th>
                       <th scope="col" className="py-2 px-3 text-right font-semibold">{t("salary_proportion")}</th>
@@ -162,8 +162,8 @@ export default function PrintReportPage() {
 
             <footer className="mt-10 border-t border-line pt-4 text-[11px] leading-relaxed text-ink-faint">
               Serapan CO₂ dihitung dengan rumus alometrik Chave et al. 2014:
-              AGB = 0,0673 × (ρ × D² × H)^0,976, BGB = AGB × 0,24, C = TB × 0,47,
-              CO₂ = C × 3,67. Angka di atas berasal langsung dari basis data pada
+              AGB = 0,0673 × (ρ × D² × H)^0,976, BGB = AGB × 0,26, C = TB × 0,5,
+              CO₂ = C × 44/12. Angka di atas berasal langsung dari basis data pada
               tanggal cetak.
             </footer>
           </div>
@@ -177,7 +177,7 @@ function Angka({ ikon: Ikon, label, nilai }) {
   return (
     <div className="rounded-2xl bg-surface-sub p-4 print:bg-transparent print:border print:border-line">
       <Ikon size={16} className="mb-1.5 text-brand" />
-      <p className="text-[10px] uppercase tracking-wide text-ink-faint">{label}</p>
+      <p className="text-[11px] uppercase tracking-wide text-ink-faint">{label}</p>
       <p className="mt-0.5 text-lg font-bold tabular-nums text-ink">{nilai}</p>
     </div>
   );

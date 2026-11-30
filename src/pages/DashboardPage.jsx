@@ -15,6 +15,8 @@ import CarbonFundSection from "../components/CarbonFundSection";
 import TreeTable from "../components/TreeTable";
 import KartuJenis from "../components/KartuJenis";
 import FarmerTable from "../components/FarmerTable";
+// Di HP setiap bagian di bawah KPI bisa dibuka-tutup — lihat berkasnya.
+import BagianRingkasan from "../components/BagianRingkasan";
 // Mode presentasi hanya dipakai sesekali (saat memaparkan dashboard ke
 // audiens), tapi karena PresentationView mengimpor TrendCharts secara statis,
 // keberadaannya membatalkan lazy-load grafik di bawah — Rolldown sampai
@@ -83,8 +85,7 @@ export default function DashboardPage() {
         </section>
 
         {/* Baris 2 — Tren (besar, kiri) + Top kontributor (pendamping, kanan) */}
-        <section>
-          <SectionHeader>{t("trend_contribution")}</SectionHeader>
+        <BagianRingkasan judul={t("trend_contribution")}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
             <div className="xl:col-span-8">
               <Suspense fallback={<SkeletonChart height="h-72" />}><TrendCharts /></Suspense>
@@ -93,11 +94,10 @@ export default function DashboardPage() {
               <TopContributorsCard topFarmers={summary?.top_farmers ?? []} />
             </div>
           </div>
-        </section>
+        </BagianRingkasan>
 
         {/* Baris 3 — Kesehatan pohon (pendamping, kiri) + Peta (besar, kanan) */}
-        <section>
-          <SectionHeader>{t("tree_condition_location")}</SectionHeader>
+        <BagianRingkasan judul={t("tree_condition_location")}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
             <div className="xl:col-span-4">
               <HealthSummaryCard healthCounts={summary?.health_summary ?? { baik: 0, sedang: 0, buruk: 0 }} />
@@ -106,11 +106,10 @@ export default function DashboardPage() {
               <Suspense fallback={<SkeletonChart height="h-80" />}><TreeMap /></Suspense>
             </div>
           </div>
-        </section>
+        </BagianRingkasan>
 
         {/* Baris 4 — Dukungan eksternal (pendamping, kiri) + Carbon Fund (besar, kanan) */}
-        <section>
-          <SectionHeader>{t("carbon_fund_support")}</SectionHeader>
+        <BagianRingkasan judul={t("carbon_fund_support")}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
             <div className="xl:col-span-4">
               <SupportSummaryCard
@@ -120,7 +119,7 @@ export default function DashboardPage() {
             </div>
             <div className="xl:col-span-8"><CarbonFundSection /></div>
           </div>
-        </section>
+        </BagianRingkasan>
 
         {/* Baris 5 — Barisan kartu jenis, se-desa.
             Angkanya BEDA DENGAN DI HALAMAN PETANI, dan memang seharusnya:
@@ -131,31 +130,28 @@ export default function DashboardPage() {
 
             Ditaruh tepat di atas tabel karena kartunya menyaring tabel itu. */}
         {summary?.by_species?.length > 0 && (
-          <section>
+          <BagianRingkasan
+            judul={`${t("by_species")} (${summary.by_species.length})`}
+            keterangan={<p className="-mt-1 mb-3 text-xs text-ink-muted">{t("tap_species_filter")}</p>}
+          >
             {/* Jumlah jenis DISEBUTKAN, bukan dibiarkan ditebak. Barisan ini
                 digulir mendatar sepanjang empat kali lebar layar, sehingga
                 yang terlihat sekilas hanya lima kartu pertama. Tanpa angka
                 ini, pembaca tidak punya cara tahu apakah ia sudah melihat
                 semuanya — dan pernah memang tidak: barisannya dulu dipotong
                 di 8 jenis dari 19 tanpa tanda apa pun. */}
-            <SectionHeader>
-              {t("by_species")} ({summary.by_species.length})
-            </SectionHeader>
-            <p className="-mt-1 mb-3 text-xs text-ink-muted">{t("tap_species_filter")}</p>
             <KartuJenis jenis={summary.by_species} aktif={jenisDipilih} onPilih={setJenisDipilih} />
-          </section>
+          </BagianRingkasan>
         )}
 
         {/* Baris 6 — Tabel besar — tetap full-width, butuh ruang horizontal penuh */}
-        <section>
-          <SectionHeader>{t("tree_inventory")}</SectionHeader>
+        <BagianRingkasan judul={t("tree_inventory")}>
           <TreeTable jenisDipilih={jenisDipilih} onJenisChange={setJenisDipilih} />
-        </section>
+        </BagianRingkasan>
 
-        <section>
-          <SectionHeader>{t("farmer_data_salary")}</SectionHeader>
+        <BagianRingkasan judul={t("farmer_data_salary")}>
           <FarmerTable />
-        </section>
+        </BagianRingkasan>
       </div>
     </AppShell>
   );

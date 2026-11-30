@@ -14,13 +14,16 @@ import { Share2, Copy, Trash2, Loader2, ExternalLink } from "lucide-react";
 import { buyerApi } from "../lib/api";
 import { useLanguage } from "../lib/LanguageContext";
 import { useToast } from "../lib/ToastContext";
-import { Card, CardHeader, Button } from "./ui";
+import { Card, CardHeader, Button, ConfirmDialog } from "./ui";
 
 export default function ShareImpactCard({ buyerId }) {
   const { t } = useLanguage();
   const toast = useToast();
   const [tautan, setTautan] = useState("");
   const [sibuk, setSibuk] = useState(false);
+  // Mencabut tidak bisa dibatalkan: siapa pun yang sudah menerima tautannya
+  // langsung kehilangan akses. Dulu terjadi seketika saat diklik (F28).
+  const [tanyaCabut, setTanyaCabut] = useState(false);
 
   async function terbitkan() {
     setSibuk(true);
@@ -40,6 +43,7 @@ export default function ShareImpactCard({ buyerId }) {
     try {
       await buyerApi.cabutShare(buyerId);
       setTautan("");
+      setTanyaCabut(false);
       toast.success(t("toast_share_revoked"));
     } catch (e) {
       toast.error(e.message || t("toast_failed"));
@@ -83,10 +87,22 @@ export default function ShareImpactCard({ buyerId }) {
           {sibuk ? <Loader2 size={15} className="animate-spin" /> : <Share2 size={15} />}
           {tautan ? t("share_renew") : t("share_create")}
         </Button>
-        <Button variant="ghost" type="button" onClick={cabut} disabled={sibuk}>
+        <Button variant="ghost" type="button" onClick={() => setTanyaCabut(true)} disabled={sibuk}>
           <Trash2 size={15} /> {t("share_revoke")}
         </Button>
       </div>
+
+      {tanyaCabut && (
+        <ConfirmDialog
+          title={t("share_revoke_confirm_title")}
+          message={t("share_revoke_confirm_msg")}
+          confirmLabel={t("share_revoke")}
+          cancelLabel={t("cancel")}
+          loading={sibuk}
+          onConfirm={cabut}
+          onClose={() => setTanyaCabut(false)}
+        />
+      )}
     </Card>
   );
 }

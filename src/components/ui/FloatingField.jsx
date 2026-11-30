@@ -78,7 +78,7 @@ export default function FloatingField({
           Icon ? "left-12" : "left-4"
         } ${
           floating
-            ? "top-2 font-mono text-[10px] uppercase tracking-[0.14em] " +
+            ? "top-2 font-mono text-[11px] uppercase tracking-[0.14em] " +
               (invalid ? "text-clay-300" : focused ? "text-sage-400" : "text-cream-50/65")
             : "top-1/2 -translate-y-1/2 text-base text-cream-50/60"
         }`}
