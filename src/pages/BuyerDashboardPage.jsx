@@ -208,9 +208,13 @@ function PhotoTimeline({ photos = [] }) {
                 : "border-line hover:border-brand/60 hover:scale-105"
             }`}
           >
+            {/* Versi kecil 320 px (±15 KB, lihat PhotoStorage di backend); versi
+                besar baru diunduh saat foto ini dipilih. */}
             <img
-              src={p.photo_url}
+              src={p.thumb_url ?? p.photo_url}
               alt={p.caption || "Foto pohon"}
+              loading="lazy"
+              decoding="async"
               className="w-full h-14 object-cover"
               onError={(e) => pakaiFotoTidakAda(e, `Foto ${idx + 1} tidak tersedia`)}
             />
@@ -227,6 +231,7 @@ function PhotoTimeline({ photos = [] }) {
           <img
             src={photos[expanded].photo_url}
             alt={photos[expanded].caption || "Foto pohon"}
+            decoding="async"
             className="w-full h-auto rounded-xl shadow-sm border border-line"
             onError={(e) => pakaiFotoTidakAda(e, "Foto pertumbuhan tidak tersedia")}
           />

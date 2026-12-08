@@ -458,10 +458,13 @@ function GrowthStrip({ photos = [] }) {
               active === i ? "border-sage-500 shadow-md" : "border-cream-200 hover:border-sage-400"
             }`}
           >
+            {/* Versi kecil 320 px (±15 KB, lihat PhotoStorage di backend); versi
+                besar baru diunduh saat foto ini dipilih. */}
             <img
-              src={ph.photo_url}
+              src={ph.thumb_url ?? ph.photo_url}
               alt=""
               loading="lazy"
+              decoding="async"
               className="w-full h-12 object-cover bg-cream-200"
               onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
             />
@@ -477,6 +480,7 @@ function GrowthStrip({ photos = [] }) {
           <img
             src={shown.photo_url}
             alt={shown.caption || "Foto perkembangan pohon"}
+            decoding="async"
             className="w-full rounded-xl border border-cream-100"
             onError={(e) => { e.currentTarget.style.display = "none"; }}
           />
@@ -524,6 +528,7 @@ function HeroPhoto({ photos = [], treeId }) {
       <img
         src={latest.photo_url}
         alt={latest.caption || `Foto pohon ${treeId}`}
+        decoding="async"
         className="w-full h-44 object-cover"
         onError={() => setFailed(true)}
       />

@@ -36,6 +36,7 @@ function PhotoTimeline({ photos = [] }) {
         <img
           src={current.photo_url}
           alt={current.caption || "Foto pohon"}
+          decoding="async"
           /* w-full + h-auto = foto mengisi lebar kolom, tinggi mengikuti rasio asli */
           className="w-full h-auto block"
           onError={(e) => pakaiFotoTidakAda(e, "Foto pohon tidak tersedia")}
@@ -104,9 +105,13 @@ function PhotoTimeline({ photos = [] }) {
               }`}
             >
               {/* thumbnail juga tanpa crop — gunakan tinggi auto */}
+              {/* Versi kecil 320 px (±15 KB, lihat PhotoStorage di backend); versi
+                besar baru diunduh saat foto ini dipilih. */}
               <img
-                src={p.photo_url}
+                src={p.thumb_url ?? p.photo_url}
                 alt={`Foto ${i + 1}`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
                 onError={(e) => pakaiFotoTidakAda(e, `Foto ${i + 1} tidak tersedia`)}
               />
